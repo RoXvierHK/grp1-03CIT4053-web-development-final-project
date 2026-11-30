@@ -1,0 +1,131 @@
+/* Layout sources (IKEA Hong Kong, English):
+   https://www.ikea.com.hk/en
+   https://www.ikea.com.hk/en/products/sofas-and-armchairs/sofas
+   https://www.ikea.com.hk/webroot/css/layout/style-fix.css
+   https://www.ikea.com.hk/webroot/css/layout/headerMain.css
+   https://www.ikea.com.hk/webroot/css/layout/footerMainLinks.css
+   https://www.ikea.com.hk/webroot/css/components/productList.css
+   https://www.ikea.com.hk/webroot/css/components/itemInfo.css
+   https://www.ikea.com.hk/webroot/css/components/prices.css
+   Reference declarations are scoped to this project's shorter markup.
+   Responsive columns use https://getbootstrap.com/docs/5.3/layout/grid/ .
+*/
+
+/* Local Latin typefaces used by the English reference page. */
+@font-face {
+  font-family: "Noto IKEA";
+  src: url("../fonts/NotoIKEALatin-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto IKEA";
+  src: url("../fonts/NotoIKEALatin-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Match the outer content wrapper in IKEA HK's layout/style-fix.css. */
+* { box-sizing: border-box; }
+html { overflow-y: scroll; }
+body {
+  margin: 0;
+  font: 400 .875rem/1.571 "Noto IKEA", "Noto Sans", "Noto Sans TC", Roboto, "Open Sans", system-ui, sans-serif;
+  color: #484848;
+  background: #fff;
+}
+.shell {
+  width: 100%;
+  max-width: 1792px;
+  margin-inline: auto;
+  padding-inline: 10px;
+}
+@media (min-width: 992px) { .shell { padding-inline: 3rem; } }
+@media (min-width: 1200px) { .shell { padding-inline: 6.1rem; } }
+
+/* Keep both project links accessible in the compact header. */
+.home-nav { background: #fff; }
+.nav-inner { min-height: 56px; }
+.brand { display: inline-flex; align-items: center; padding-inline: 10px; }
+.brand img { width: 75px; height: auto; }
+.products-link {
+  padding: .5rem 10px;
+  margin-right: .5rem;
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+}
+.products-link:hover, .products-link:focus-visible { text-decoration: underline; }
+@media (min-width: 992px) {
+  .nav-inner { min-height: 139px; }
+  .brand { min-height: 85px; }
+  .products-link { margin-top: .5rem; }
+}
+
+/* Use the site's generic homepage heading rules for the project title. */
+
+.home-content { padding-inline: 10px; }
+.home-content h1 { margin: 0 0 .5rem; font-size: 2rem; line-height: 1.375; font-weight: 700; color: #111; }
+@media (min-width: 768px) {
+  .home-content { padding-bottom: 40px; }
+  .home-content h1 { font-size: 2.5rem; }
+}
+
+/* Reproduce the footer wrapper, column gutters and section typography. */
+.home-footer { padding: 4rem 0 0; background: #f5f5f5; }
+.footer-grid { margin-bottom: 2.5rem; padding-bottom: 1rem; }
+.footer-group { min-width: 0; padding: 1rem 10px; }
+.footer-group h2 { margin: 0; padding: .5rem 0; font: 700 .875rem/1.571 "Noto IKEA", system-ui, sans-serif; color: #111; }
+.footer-links { margin: 0; padding: 1rem 0 0; list-style: none; }
+.footer-links li { margin-bottom: .5rem; padding-bottom: .25rem; }
+.footer-links a { color: #484848; text-underline-offset: 3px; }
+@media (min-width: 768px) {
+  .home-footer { padding: 3rem 0 1rem; }
+  .footer-grid { margin-bottom: 1rem; padding-block: 1rem 1.5rem; }
+  /* The reference reserves its first four grid units for service descriptions. */
+
+  .footer-group { padding: 0 10px; }
+  .footer-group h2 { padding: 0 0 .5rem; font-size: 1rem; }
+}
+
+/* IKEA HK: template_presentation.css, productList.css and main.css.
+   The outer shell already supplies the responsive page margin. */
+.catalogue { padding: 0 10px; }
+.catalogue-title { margin: 0 0 1.5rem; font-size: 1.5rem; line-height: 1.375; font-weight: 700; color: #111; }
+
+/* Mobile list: the outer row extends 20px, its inner list uses 10px gutters. */
+.catalogue-row { margin: 0 -20px 1rem; padding: 0 10px; border-top: 1px solid #dfdfdf; }
+.item-block { padding: .5rem 15px; border-right: 1px solid #dfdfdf; border-bottom: 1px solid #dfdfdf; }
+
+/* productList.css separates the square photo from the information below. */
+.photo-header { padding-bottom: 2rem; }
+.photo-header img { display: block; height: auto; }
+
+/* itemInfo.css: compact names and descriptions on phones. */
+.item-name, .item-facts { color: #111; font-size: .875rem; line-height: 1.375; }
+.item-name { margin: 0; font-weight: 700; }
+.item-facts { margin: 0 0 .5rem; font-weight: 400; }
+
+/* prices.css: ordinary prices, with the currency raised beside the amount. */
+.item-price { display: flex; align-items: flex-start; margin: 0 0 .25rem; font-size: 1.365rem; line-height: 1; font-weight: 700; color: #111; }
+.currency { font-size: .607144em; margin: .15em .1rem 0 0; }
+
+.separator, .decimal { font-size: .607144em; line-height: 1; }
+.separator { margin: .1em 0 0 .15rem; }
+.decimal { margin: .025em 0 0 .0625rem; }
+
+@media (max-width: 767.98px) {
+  .item-facts { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+
+/* At the reference tablet breakpoint, separate cards with whitespace. */
+@media (min-width: 768px) {
+  .catalogue-title { font-size: 2.25rem; }
+  .catalogue-row { margin: 0 -11px; border: 0; }
+  .item-block { margin-top: 1.5rem; padding: 0 10px 1rem; border: 0; }
+  .item-name, .item-facts { font-size: 1rem; }
+}
+/* prices.css increases the standard product price on desktops. */
+@media (min-width: 992px) {
+  .item-price { font-size: 1.75rem; }
+}
