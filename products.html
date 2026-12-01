@@ -1,9 +1,13 @@
-<!-- 
-  Group 1 - IKEA Project
-  Member: CAI Peijia (Student ID: 25522310)
+<!--
+  Assignment: Final Project Part I
+  Project: IKEA Hong Kong Website
+  Scope: Build responsive, interconnected static pages with HTML, CSS, and Bootstrap.
+  Group: 1
+  Members:
+    ZHAO Yuheng    (Student ID: 24545131)
+    CAI Peijia     (Student ID: 25522310)
+    CHAN Pak Ching (Student ID: 25529697)
   Date: 2026-11-30
-  Assignment: Part I - Static Frontend Development
-  File: Products List Page
 -->
 <!doctype html>
 <html lang="en">
@@ -18,15 +22,21 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="css/home-layout.css">
+    <link rel="stylesheet" href="css/home-layout.css" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
     <!-- Provide local homepage and catalogue navigation. -->
     <nav class="home-nav" aria-label="Main navigation">
-      <div class="shell nav-inner d-flex align-items-center flex-lg-column align-items-lg-start justify-content-lg-center">
-        <a class="brand" href="index.html"><img src="img/ikea-hk-logo.svg" alt="IKEA"></a>
-        <a class="products-link" aria-current="page" href="products.html">Products</a>
+      <div
+        class="shell nav-inner d-flex align-items-center flex-lg-column align-items-lg-start justify-content-lg-center"
+      >
+        <a class="brand" href="index.html"
+          ><img src="img/ikea-hk-logo.svg" alt="IKEA"
+        /></a>
+        <a class="products-link" aria-current="page" href="products.html"
+          >Products</a
+        >
       </div>
     </nav>
     <!-- End of main navigation. -->
@@ -39,15 +49,34 @@
         <div class="row g-0 catalogue-row">
           <article class="col-6 col-md-4 col-lg-3 item-block">
             <!-- The reference reserves a square for each product photograph. -->
-            <div class="photo-header"><img class="img-fluid w-100" src="img/sanela.jpg" alt="SANELA cushion cover, light yellow, 50x50 cm" width="500" height="500"></div>
+            <div class="photo-header">
+              <img
+                class="img-fluid w-100"
+                src="img/sanela.jpg"
+                alt="SANELA cushion cover, light yellow, 50x50 cm"
+                width="500"
+                height="500"
+              />
+            </div>
             <!-- End of product photograph. -->
             <h2 class="item-name">SANELA</h2>
             <p class="item-facts">cushion cover, light yellow, 50x50 cm</p>
-            <p class="item-price"><span class="currency">$</span>49<span class="separator">.</span><span class="decimal">9</span></p>
+            <p class="item-price">
+              <span class="currency">$</span>49<span class="separator">.</span
+              ><span class="decimal">9</span>
+            </p>
           </article>
           <article class="col-6 col-md-4 col-lg-3 item-block">
             <!-- The reference reserves a square for each product photograph. -->
-            <div class="photo-header"><img class="img-fluid w-100" src="img/chair.jpg" alt="MARKUS office chair" width="500" height="500"></div>
+            <div class="photo-header">
+              <img
+                class="img-fluid w-100"
+                src="img/chair.jpg"
+                alt="MARKUS office chair"
+                width="500"
+                height="500"
+              />
+            </div>
             <!-- End of product photograph. -->
             <h2 class="item-name">MARKUS</h2>
             <p class="item-facts">office chair, Vissle dark grey</p>
@@ -55,11 +84,22 @@
           </article>
           <article class="col-6 col-md-4 col-lg-3 item-block">
             <!-- The reference reserves a square for each product photograph. -->
-            <div class="photo-header"><img class="img-fluid w-100" src="img/table.jpg" alt="LACK coffee table" width="500" height="500"></div>
+            <div class="photo-header">
+              <img
+                class="img-fluid w-100"
+                src="img/table.jpg"
+                alt="LACK coffee table"
+                width="500"
+                height="500"
+              />
+            </div>
             <!-- End of product photograph. -->
             <h2 class="item-name">LACK</h2>
             <p class="item-facts">coffee table, white, 90x55 cm</p>
-            <p class="item-price"><span class="currency">$</span>199<span class="separator">.</span><span class="decimal">9</span></p>
+            <p class="item-price">
+              <span class="currency">$</span>199<span class="separator">.</span
+              ><span class="decimal">9</span>
+            </p>
           </article>
         </div>
         <!-- End of the product listing. -->

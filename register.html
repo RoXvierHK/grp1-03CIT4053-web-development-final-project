@@ -1,7 +1,13 @@
 <!--
-Group 1
-member:CHAN Pak Ching (25529697)
-date:1/12/1026
+  Assignment: Final Project Part I
+  Project: IKEA Hong Kong Website
+  Scope: Build responsive, interconnected static pages with HTML, CSS, and Bootstrap.
+  Group: 1
+  Members:
+    ZHAO Yuheng    (Student ID: 24545131)
+    CAI Peijia     (Student ID: 25522310)
+    CHAN Pak Ching (Student ID: 25529697)
+  Date: 2026-11-30
 -->
 <!doctype html>
 <html lang="en">
@@ -16,14 +22,18 @@ date:1/12/1026
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="css/home-layout.css">
+    <link rel="stylesheet" href="css/home-layout.css" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
     <!-- Provide local homepage and catalogue navigation. -->
     <nav class="home-nav" aria-label="Main navigation">
-      <div class="shell nav-inner d-flex align-items-center flex-lg-column align-items-lg-start justify-content-lg-center">
-        <a class="brand" href="index.html"><img src="img/ikea-hk-logo.svg" alt="IKEA"></a>
+      <div
+        class="shell nav-inner d-flex align-items-center flex-lg-column align-items-lg-start justify-content-lg-center"
+      >
+        <a class="brand" href="index.html"
+          ><img src="img/ikea-hk-logo.svg" alt="IKEA"
+        /></a>
         <a class="products-link" href="products.html">Products</a>
       </div>
     </nav>
@@ -40,26 +50,59 @@ date:1/12/1026
             <form action="#" method="post">
               <!-- Gmail input field -->
               <div class="mb-3">
-                <label for="register-email" class="form-label">Gmail address</label>
-                <input type="email" class="form-control" id="register-email" name="email" required>
-                <div class="form-text">Please use a valid @gmail.com address.</div>
+                <label for="register-email" class="form-label"
+                  >Gmail address</label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  id="register-email"
+                  name="email"
+                  required
+                />
+                <div class="form-text">
+                  Please use a valid @gmail.com address.
+                </div>
               </div>
 
               <!-- Password input field -->
               <div class="mb-3">
-                <label for="register-password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="register-password" name="password" minlength="8" required>
-                <div class="form-text">Please use at least 8 characters, including uppercase, lowercase, and numbers.</div>
+                <label for="register-password" class="form-label"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="register-password"
+                  name="password"
+                  minlength="8"
+                  required
+                />
+                <div class="form-text">
+                  Please use at least 8 characters, including uppercase,
+                  lowercase, and numbers.
+                </div>
               </div>
 
               <!-- Confirm password input field -->
               <div class="mb-3">
-                <label for="register-confirm-password" class="form-label">Confirm Password</label>
-                <input type="password" class="form-control" id="register-confirm-password" name="confirm_password" minlength="8" required>
+                <label for="register-confirm-password" class="form-label"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="register-confirm-password"
+                  name="confirm_password"
+                  minlength="8"
+                  required
+                />
               </div>
 
               <!-- Submit button -->
-              <button type="submit" class="btn btn-dark w-100">Create Account</button>
+              <button type="submit" class="btn btn-dark w-100">
+                Create Account
+              </button>
             </form>
 
             <!-- Link back to the login page -->
@@ -72,7 +115,6 @@ date:1/12/1026
       </div>
     </main>
     <!-- End of registration content. -->
-
 
     <!-- Arrange the four existing footer groups in the reference grid. -->
     <footer class="home-footer">
