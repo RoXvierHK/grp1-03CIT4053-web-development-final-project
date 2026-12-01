@@ -1,0 +1,31 @@
+/*
+  Assignment: Final Project Part I
+  Project: IKEA Hong Kong Website
+  Scope: Build responsive, interconnected static pages with HTML, CSS, and Bootstrap.
+  Group: 1
+  Members:
+    ZHAO Yuheng    (Student ID: 24545131)
+    CAI Peijia     (Student ID: 25522310)
+    CHAN Pak Ching (Student ID: 25529697)
+  Date: 2026-12-01
+*/
+
+/* Use the Store banner colours and padding from the supplied IKEA FAQ page. */
+.faq-page h2 { background: #a0a0a0; color: white; padding: 10px; }
+
+/* Match the reference question rows while using native keyboard-accessible disclosures. */
+.faq-page summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: 18px;
+  color: #444;
+  border-bottom: 1px solid #c0c0c0;
+  font-size: 15px;
+  font-weight: bold;
+}
+.faq-page summary::-webkit-details-marker { display: none; }
+.faq-page summary::after { content: "+"; color: #777; }
+.faq-page details[open] summary::after { content: "−"; }
+.faq-page details p { padding: 0 18px; }

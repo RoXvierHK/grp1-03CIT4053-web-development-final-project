@@ -1,0 +1,157 @@
+<!--
+  Assignment: Final Project Part I
+  Project: IKEA Hong Kong Website
+  Scope: Build responsive, interconnected static pages with HTML, CSS, and Bootstrap.
+  Group: 1
+  Members:
+    ZHAO Yuheng    (Student ID: 24545131)
+    CAI Peijia     (Student ID: 25522310)
+    CHAN Pak Ching (Student ID: 25529697)
+  Date: 2026-12-01
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FAQ | IKEA Hong Kong</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/home-layout.css" />
+    <link rel="stylesheet" href="css/site-header.css" />
+    <link rel="stylesheet" href="css/faq.css" />
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Begin shared site header: provide search, account access and navigation on every screen size. -->
+    <header class="site-header">
+      <div class="site-service d-none d-lg-block">
+        <div class="shell d-flex align-items-center">
+          <div class="site-languages" aria-label="Language">
+            <span lang="en">EN</span>
+            <a href="https://www.ikea.com.hk/zh" lang="zh-Hant">中文</a>
+          </div>
+          <a class="site-announcement" href="https://www.ikea.com.hk/en/customerservice/about-service/pick-up-service">
+            New at IKEA Causeway Bay! Free pick up in stores on orders over $150 - earliest next-day pickup available
+          </a>
+        </div>
+      </div>
+
+      <div class="shell">
+        <div class="site-toolbar d-flex align-items-center flex-wrap flex-lg-nowrap">
+          <button class="site-icon site-menu-button order-last" type="button"
+                  data-bs-toggle="offcanvas" data-bs-target="#site-menu" aria-controls="site-menu" aria-label="Open menu">
+            <img src="img/header-menu.svg" width="24" height="24" alt="" />
+          </button>
+          <a class="site-logo me-auto me-lg-0" href="index.html" aria-label="IKEA Hong Kong home">
+            <img src="img/ikea-hk-logo.svg" width="75" alt="IKEA" />
+          </a>
+
+          <button class="site-icon d-lg-none" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#site-search" aria-controls="site-search" aria-expanded="false" aria-label="Toggle search">
+            <img src="img/header-search.svg" width="24" height="24" alt="" />
+          </button>
+          <div class="site-search collapse d-lg-block" id="site-search">
+            <form class="d-flex align-items-center rounded-pill" role="search" method="get" action="https://www.ikea.com.hk/en/search">
+              <button class="site-icon" type="submit" aria-label="Submit search">
+                <img src="img/header-search.svg" width="24" height="24" alt="" />
+              </button>
+              <label class="visually-hidden" for="site-query">Search IKEA Hong Kong</label>
+              <input id="site-query" type="search" name="q" placeholder="Search..." required />
+            </form>
+          </div>
+
+          <a class="site-icon site-account" href="login.html" aria-label="Hej! Log in or sign up">
+            <img src="img/header-account.svg" width="24" height="24" alt="" />
+            <span class="d-none d-lg-inline">Hej! Log in or sign up</span>
+          </a>
+          <a class="site-icon" href="https://www.ikea.com.hk/en/shoppinglist" aria-label="Wishlist">
+            <img src="img/header-wishlist.svg" width="24" height="24" alt="" />
+          </a>
+          <a class="site-icon" href="https://www.ikea.com.hk/en/shoppingcart" aria-label="Shopping bag">
+            <img src="img/header-bag.svg" width="24" height="24" alt="" />
+          </a>
+        </div>
+
+        <nav class="site-categories d-none d-lg-flex flex-wrap" aria-label="Shop by category">
+          <a href="products.html">Products</a>
+          <a href="https://www.ikea.com.hk/en/rooms">Rooms</a>
+          <a href="https://www.ikea.com.hk/en/inspirations">Inspiration</a>
+          <a href="https://www.ikea.com.hk/en/page/newitems">New</a>
+          <a href="https://www.ikea.com.hk/en/campaign/new-lower-price">New lower price</a>
+          <a href="https://www.ikea.com.hk/en/ikea-food">Swedish food</a>
+          <a href="https://www.ikea.com.hk/en/offer/all-offers">All offer items</a>
+          <a href="https://www.ikea.com.hk/en/customerservice/about-shopping/yuu-rewards-club">yuu exclusive offer</a>
+        </nav>
+      </div>
+
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="site-menu" aria-labelledby="site-menu-title">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h4 mb-0" id="site-menu-title">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+          <nav class="site-menu-links d-flex flex-column" aria-label="Menu categories">
+            <a href="products.html">Products</a>
+            <a href="https://www.ikea.com.hk/en/rooms">Rooms</a>
+            <a href="https://www.ikea.com.hk/en/inspirations">Inspiration</a>
+            <a href="https://www.ikea.com.hk/en/page/newitems">New</a>
+            <a href="https://www.ikea.com.hk/en/campaign/new-lower-price">New lower price</a>
+            <a href="https://www.ikea.com.hk/en/ikea-food">Swedish food</a>
+            <a href="https://www.ikea.com.hk/en/offer/all-offers">All offer items</a>
+            <a href="https://www.ikea.com.hk/en/customerservice/about-shopping/yuu-rewards-club">yuu exclusive offer</a>
+          </nav>
+          <div class="border-top mt-3 pt-3">
+            <a href="login.html">Hej! Log in or sign up</a>
+            <a class="ms-3" href="https://www.ikea.com.hk/zh" lang="zh-Hant">中文</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- End shared site header -->
+
+    <!-- Show the customer service path and the first FAQ category. -->
+    <main class="shell faq-page py-3">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="https://www.ikea.com.hk/en/customerservice">Customer service</a></li>
+        </ol>
+      </nav>
+      <h1 class="fw-bold mb-4">FAQ</h1>
+      <!-- Group the store questions so each answer can open independently. -->
+      <section aria-labelledby="store-heading">
+        <h2 id="store-heading" class="h3">Store</h2>
+        <details>
+          <summary>Does IKEA offer custom-made furniture?</summary>
+          <p>IKEA does not offer custom-made furniture. However, you can always create your own unique look by mixing and matching different IKEA products that fit your style and needs.</p>
+        </details>
+        <details>
+          <summary>Does IKEA accept returns?</summary>
+          <p>Yes, you can return new or unused non-defective products within 365 days of receipt, or 3 days after the goods collection after delivery and unopened.<br>
+<br>
+Please note that we can only process exchange and returns for product purchased through IKEA Hong Kong stores in Hong Kong. All refunds processed through IKEA stores in Hong Kong will be in Hong Kong Dollars.<br>
+<br>
+And we can only process exchange and returns for product purchased through IKEA Macau stores in Macau. All refunds processed through IKEA stores in Macau will be in Macanese Patacas. Note depending on whether the goods are in transit, we may only be able to refund to you 3 days after the scheduled delivery date.</p>
+        </details>
+        <details>
+          <summary>Can I have an item delivered from one store to another?</summary>
+          <p>Unfortunately, it is not possible to transfer products from one store to another. Nevertheless, you can browse items on our online shop, purchase them, and choose either delivery service or a pick-up point using our convenient Click &amp; Collect service.</p>
+        </details>
+      </section>
+      <!-- End of Store questions. -->
+    </main>
+    <!-- End of FAQ content. -->
+    <!-- Bootstrap powers the search toggle and navigation drawer. -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
