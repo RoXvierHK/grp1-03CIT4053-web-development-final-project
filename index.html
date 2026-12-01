@@ -7,7 +7,7 @@
     ZHAO Yuheng    (Student ID: 24545131)
     CAI Peijia     (Student ID: 25522310)
     CHAN Pak Ching (Student ID: 25529697)
-  Date: 2026-11-30
+  Date: 2026-12-01
 -->
 <!doctype html>
 <html lang="en">
@@ -26,19 +26,28 @@
   </head>
 
   <body class="d-flex flex-column min-vh-100">
-    <!-- Provide local homepage and catalogue navigation. -->
-    <nav class="home-nav" aria-label="Main navigation">
-      <div
-        class="shell nav-inner d-flex align-items-center flex-lg-column align-items-lg-start justify-content-lg-center"
-      >
-        <a class="brand" href="index.html"
-          ><img src="img/ikea-hk-logo.svg" alt="IKEA"
-        /></a>
-        <a class="products-link" href="products.html">Products</a>
-        <a class="products-link" href="login.html">Log in</a>
+    <!-- Keep account access beside the logo, with the catalogue in its own navigation row. -->
+    <header class="home-nav">
+      <div class="shell">
+        <div class="d-flex align-items-center justify-content-between py-2">
+          <a
+            class="brand"
+            href="index.html"
+            aria-current="page"
+            aria-label="IKEA Hong Kong home"
+          >
+            <img src="img/ikea-hk-logo.svg" alt="IKEA" />
+          </a>
+          <a class="products-link mt-0" href="login.html">Log in</a>
+        </div>
+        <!-- Open the local product listing from the second row. -->
+        <nav class="d-flex border-bottom pb-2" aria-label="Main navigation">
+          <a class="products-link mt-0" href="products.html">Products</a>
+        </nav>
+        <!-- End of main navigation. -->
       </div>
-    </nav>
-    <!-- End of main navigation. -->
+    </header>
+    <!-- End of homepage header. -->
 
     <!-- Use the homepage content wrapper for the project heading. -->
     <main class="shell flex-grow-1">
