@@ -141,3 +141,19 @@ body {
 @media (min-width: 992px) {
   .item-price { font-size: 1.75rem; }
 }
+
+/* Homepage footer links and planning buttons follow IKEA HK footerMainLinks.css. */
+.home-page .footer-links a { text-decoration: none; }
+.home-page .footer-links a:hover,
+.home-page .footer-links a:focus-visible { text-decoration: underline; }
+.home-page .home-footer .btn-dark {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 1.5rem;
+  background: #111;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.home-page .home-footer .btn-dark:hover,
+.home-page .home-footer .btn-dark:focus-visible { background: #333; }

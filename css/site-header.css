@@ -106,3 +106,22 @@
   .site-logo img { width: 90px; }
   .site-menu-button { position: absolute; right: 100%; margin-right: .5rem; }
 }
+
+/* Homepage category labels stay black and unadorned on pointer hover. */
+.home-page .category-trigger {
+  border: 0;
+  padding: .5rem 10px;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+.home-page .site-categories .category-trigger { margin-right: .5rem; }
+.home-page .site-categories a:hover { text-decoration: none; }
+
+/* Keep category destinations readable and visibly focused in the open drawer. */
+.home-page .category-list a,
+.home-page .site-menu-links li a { color: #111; font-weight: 400; text-decoration: none; }
+.home-page .category-list a:hover,
+.home-page .site-menu-links li a:hover { text-decoration: underline; }
