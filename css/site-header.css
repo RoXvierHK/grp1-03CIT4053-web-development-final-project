@@ -21,14 +21,15 @@
   border-bottom: 1px solid #dfdfdf;
 }
 
-/* Keep links legible on both the dark service strip and the white toolbar. */
+/* Draw the bold, text-bottom EN/中文 pipe divider and tight -0.35px service-bar tracking like IKEA HK. */
 .site-header a { color: inherit; }
-.site-service { color: #fff; background: #111; }
+.site-service { color: #fff; background: #111; font-size: .75rem; letter-spacing: -.35px; }
 .site-service .shell { min-height: 3rem; }
 .site-service a { text-decoration: none; }
-.site-languages { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
-.site-languages span { font-weight: 700; text-decoration: underline; }
-.site-announcement { flex: 1; text-align: center; }
+.site-languages { display: block; padding-inline: 10px; white-space: nowrap; }
+.site-languages span[lang="en"] { font-weight: 700; }
+.site-languages span[lang="en"]::after { content: "|"; padding-left: 4px; vertical-align: text-bottom; }
+.site-announcement { flex: 1; text-align: center; line-height: 2.5rem; }
 .site-service a:hover { text-decoration: underline; }
 
 /* Line up the logo and controls within the same page gutters as the homepage. */
@@ -74,6 +75,8 @@
   background: transparent;
   color: #111;
 }
+/* Match IKEA HK's muted light-gray search placeholder color. */
+.site-search input::placeholder { color: #adb5bd; opacity: 1; }
 /* Use the same link treatment for the desktop categories and the drawer. */
 .site-categories a,
 .site-menu-links a {
@@ -82,7 +85,7 @@
   font-weight: 700;
   text-decoration: none;
 }
-.site-categories a { margin-right: .5rem; }
+.site-categories a { margin-right: .5rem; letter-spacing: .0144px; }
 .site-categories a:hover,
 .site-menu-links a:hover,
 .site-account:hover span { text-decoration: underline; }
@@ -92,19 +95,32 @@
   .site-toolbar { min-height: 85px; }
 }
 
-/* Show the search and account label alongside the logo on desktop. */
+/* Match IKEA HK's desktop search-pill internals, account tracking, and sub-pixel toolbar icon alignment. */
 @media (min-width: 992px) {
-  .site-toolbar { padding: .5rem 0; }
-  .site-logo { min-height: 85px; padding-inline: 10px; }
-  .site-search { order: 0; flex: 1; margin-inline: .5rem; }
-  .site-search form { min-height: 60px; }
-  .site-account { width: auto; padding-inline: .5rem; margin-left: 1rem; gap: .5rem; font-weight: 700; }
+  .site-toolbar { min-height: 96px; padding: 0 10px 0 0; }
+  .site-logo { min-height: 96px; padding-inline: 10px; }
+  .site-icon img { transform: translateY(-1px); }
+  .site-menu-button img { transform: translate(-.25px, -.5px); }
+  .site-search { order: 0; flex: 1; margin: 0 0 0 2rem; }
+  .site-search form { min-height: 60px; padding: 0 1rem 0 25px; }
+  .site-search .site-icon img { transform: translate(.25px, -1.5px); }
+  .site-search input { font-size: 1rem; padding-left: 9px; }
+  .site-account { width: auto; padding: 0 1rem 0 .5rem; margin: 0 0 0 2.5rem; gap: .5rem; font-weight: 700; }
+  .site-account img { transform: translate(.75px, -.5px); }
+  .site-account span { letter-spacing: -.35px; }
+  .site-account + .site-icon { margin-right: .5rem; }
+  .site-account + .site-icon + .site-icon img { transform: translate(.7px, -2.5px); }
 }
 
 /* Use the wide-screen logo and move the menu into the left page gutter. */
 @media (min-width: 1200px) {
   .site-logo img { width: 90px; }
   .site-menu-button { position: absolute; right: 100%; margin-right: .5rem; }
+}
+
+/* Match IKEA HK's wider left-gutter menu spacing on large desktop screens. */
+@media (min-width: 1600px) {
+  .site-menu-button { margin-right: 1rem; }
 }
 
 /* Homepage category labels stay black and unadorned on pointer hover. */
@@ -117,7 +133,7 @@
   font-weight: 700;
   text-align: left;
 }
-.home-page .site-categories .category-trigger { margin-right: .5rem; }
+.home-page .site-categories .category-trigger { margin-right: .5rem; letter-spacing: .0144px; }
 .home-page .site-categories a:hover { text-decoration: none; }
 
 /* Keep category destinations readable and visibly focused in the open drawer. */

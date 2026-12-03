@@ -321,28 +321,64 @@ body {
   background: #333;
 }
 
-/* The IKEA HK homepage category template uses 100px minimum slides and 80px thumbnails. */
+/* Match IKEA HK's homepage seam: move the divider inside the content shell above the category carousel. */
+.home-page .site-header {
+  border-bottom: 0;
+}
+.home-page .home-content {
+  padding-top: 0.75rem;
+}
+.home-category-carousel {
+  border-top: 1px solid #dfdfdf;
+  padding-top: 1.5rem;
+  /* Mirror IKEA HK's 40px carousel margin plus its divider spacer above the promo grid. */
+  margin-bottom: 6.6875rem;
+}
+
+/* Match IKEA HK's .menu-category-carousel__card: 130px slides, 80px thumbnails and 0.75rem spacing. */
+.home-category-strip {
+  gap: 0;
+  padding: 0.5rem 0;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 992px) {
+  .home-category-strip {
+    gap: 20px;
+    padding: 0.5rem;
+  }
+}
 .home-category-strip a {
-  flex: 0 0 100px;
+  flex: 0 0 130px;
+  width: 130px;
+  max-width: 130px;
+  padding-inline: 0.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.75rem;
   text-align: center;
-  color: inherit;
+  font-size: 0.875rem;
+  line-height: 1.571;
+  color: #484848;
   text-decoration: none;
 }
 .home-category-strip img {
+  width: 80px;
+  height: 80px;
   object-fit: contain;
+}
+.home-category-strip a span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* Match IKEA HK's tight Latin tracking so labels wrap on the same lines. */
+  letter-spacing: -0.35px;
 }
 .home-category-strip a:hover span,
 .home-category-strip a:focus-visible span {
   text-decoration: underline;
-}
-
-/* Keep the category strip on one row with touch-friendly inertial scrolling. */
-.home-category-strip {
-  scroll-behavior: auto;
-  -webkit-overflow-scrolling: touch;
 }
 /* Hide the native scrollbar only after the script has taken over with the custom trackbar. */
 .home-category-carousel.has-custom-scrollbar .home-category-strip {
@@ -357,6 +393,65 @@ body {
   outline: 2px solid #111;
   outline-offset: -2px;
   border-radius: 4px;
+}
+
+/* Circular 40px prev/next buttons matching IKEA HK: fade in on hover/focus on tablet and desktop, hidden on phones. */
+.home-category-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 10rem;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  box-shadow: 0 0 4px 2px rgba(255, 255, 255, 0.25);
+  transition: opacity 250ms ease-in-out, background-color 200ms ease;
+}
+.home-category-arrow[hidden] {
+  display: none;
+}
+.home-category-arrow--prev {
+  left: -12px;
+}
+.home-category-arrow--next {
+  right: -12px;
+}
+@media (min-width: 992px) {
+  .home-category-arrow--prev {
+    left: -20px;
+  }
+  .home-category-arrow--next {
+    right: -20px;
+  }
+}
+.home-category-stage:hover .home-category-arrow,
+.home-category-stage:focus-within .home-category-arrow {
+  opacity: 1;
+}
+.home-category-arrow:hover {
+  background: #333;
+}
+.home-category-arrow:active {
+  background: #111;
+}
+.home-category-arrow:focus-visible {
+  opacity: 1;
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+@media (max-width: 767.98px) {
+  .home-category-arrow {
+    display: none !important;
+  }
 }
 
 /* Compact IKEA HK trackbar wrapper below the labels and above the promotion images; toggled by [hidden] on overflow. */
@@ -423,4 +518,76 @@ body {
 }
 .home-category-scrollbar.is-dragging .home-category-scrollbar-track {
   outline: none;
+}
+
+/* Match IKEA HK's 20px horizontal and vertical gutters on the homepage promotion grid. */
+.home-page .home-content > .row {
+  --bs-gutter-x: 1.25rem;
+  --bs-gutter-y: 1.25rem;
+}
+.home-page .home-content > .row > div.d-flex.flex-column {
+  gap: 1.25rem !important;
+}
+
+/* Circular product hotspot dots positioned by percentage over featured promotion images. */
+.home-hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.2);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.home-hotspot::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 150ms ease;
+}
+.home-hotspot:hover {
+  background: rgba(17, 17, 17, 0.38);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+.home-hotspot:hover::after {
+  transform: scale(0.8);
+}
+.home-hotspot:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+/* Fixed bottom-right yellow chat shortcut matching IKEA HK's floating-icon button, kept under offcanvas menus. */
+.home-chat-button {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffdb00;
+  color: #111;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.home-chat-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+.home-chat-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
 }
