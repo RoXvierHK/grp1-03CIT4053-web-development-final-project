@@ -591,3 +591,137 @@ body {
   outline: 2px solid #111;
   outline-offset: 3px;
 }
+
+/* Editorial card-carousel sections (Planning tools & Latest activities) matching IKEA HK's Skapa card strips. */
+.home-card-section {
+  margin-top: 4rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid #dfdfdf;
+}
+.home-card-section:last-child {
+  margin-bottom: 3rem;
+}
+.home-card-section__title {
+  margin: 0 0 1.875rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.1008px;
+  color: #111;
+}
+
+/* Horizontal flex track showing 1 card + peek on phones, 2 + peek on tablets, and 3.15 cards on desktop. */
+.home-card-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 576px) {
+  .home-card-track {
+    gap: 1.25rem;
+  }
+}
+@media (min-width: 992px) {
+  .home-card-track {
+    gap: 1.5rem;
+  }
+}
+.home-card-carousel.has-custom-scrollbar .home-card-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.home-card-carousel.has-custom-scrollbar .home-card-track::-webkit-scrollbar {
+  display: none;
+}
+.home-card-carousel .home-category-scrollbar {
+  margin-top: 1.125rem;
+}
+
+/* Equal-height IKEA editorial card with 16:9 photo, coloured content panel, and circular arrow CTA. */
+.home-feature-card {
+  flex: 0 0 82%;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg, #f5f5f5);
+  color: var(--card-fg, #111);
+  text-decoration: none;
+}
+@media (min-width: 576px) {
+  .home-feature-card {
+    flex: 0 0 calc((100% - 20px) / 2.15);
+  }
+}
+@media (min-width: 992px) {
+  .home-feature-card {
+    flex: 0 0 calc((100% - 72px) / 3.15);
+  }
+}
+.home-feature-card:hover {
+  color: var(--card-fg, #111);
+}
+.home-feature-card:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+.home-feature-card__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+.home-feature-card__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 6rem;
+}
+.home-feature-card__eyebrow {
+  margin: 0 0 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--card-fg, #111);
+}
+.home-feature-card__title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.1008px;
+  color: var(--card-fg, #111);
+}
+.home-feature-card:hover .home-feature-card__title,
+.home-feature-card:focus-visible .home-feature-card__title {
+  text-decoration: underline;
+}
+.home-feature-card__desc {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.571;
+  letter-spacing: -0.35px;
+  color: var(--card-fg, #111);
+}
+.home-feature-card__cta {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cta-bg, #111);
+  color: var(--cta-fg, #fff);
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.home-feature-card:hover .home-feature-card__cta {
+  opacity: 0.88;
+}

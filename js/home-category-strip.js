@@ -10,21 +10,22 @@
   Date: 2026-12-03
 */
 
-/* Keep the homepage category strip and its custom IKEA-style black trackbar in sync in both directions. */
+/* Keep each homepage horizontal carousel and its custom IKEA-style black trackbar in sync in both directions. */
 (function () {
   "use strict";
 
   // Default pixels moved by one arrow key press when card pitch cannot be measured.
   var DEFAULT_KEY_STEP = 150;
 
-  // Wire up one carousel wrapper that holds the strip, prev/next buttons and the custom trackbar.
+  // Wire up one carousel wrapper that holds a scrollable track, prev/next buttons and the custom trackbar.
   function initCarousel(carousel) {
-    var strip = carousel.querySelector(".home-category-strip");
+    var strip = carousel.querySelector(".home-category-strip, .home-card-track");
     var bar = carousel.querySelector(".home-category-scrollbar");
     var track = carousel.querySelector(".home-category-scrollbar-track");
     var thumb = carousel.querySelector(".home-category-scrollbar-thumb");
     var prevBtn = carousel.querySelector(".home-category-arrow--prev");
     var nextBtn = carousel.querySelector(".home-category-arrow--next");
+    var useProportionalThumb = carousel.classList.contains("home-card-carousel");
     if (!strip || !bar || !track || !thumb) {
       return;
     }
@@ -40,7 +41,7 @@
 
     // Measure the pixel pitch of one card (card width plus the current responsive gap).
     function getCardStep() {
-      var cards = strip.querySelectorAll("a");
+      var cards = strip.children;
       if (cards.length >= 2) {
         var pitch = Math.round(
           cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left
@@ -111,8 +112,11 @@
       }
       bar.hidden = false;
       var trackWidth = track.clientWidth || strip.clientWidth;
-      // Match IKEA HK's short .keen-progress thumb (14.5% of the track, at least 39px).
-      thumbWidth = Math.max(39, Math.round(trackWidth * 0.145));
+      // Use proportional thumb width for editorial card carousels and IKEA HK's 14.5% short thumb for the category strip.
+      var ratio = useProportionalThumb && strip.scrollWidth > 0
+        ? Math.min(0.85, strip.clientWidth / strip.scrollWidth)
+        : 0.145;
+      thumbWidth = Math.max(39, Math.round(trackWidth * ratio));
       maxThumbOffset = Math.max(0, trackWidth - thumbWidth);
       thumb.style.setProperty("--thumb-width", thumbWidth + "px");
       syncThumbFromStrip();
@@ -260,9 +264,9 @@
     syncMetrics();
   }
 
-  // Initialise every carousel on the page.
+  // Initialise every category and editorial card carousel on the page.
   Array.prototype.forEach.call(
-    document.querySelectorAll(".home-category-carousel"),
+    document.querySelectorAll(".home-category-carousel, .home-card-carousel"),
     initCarousel
   );
 })();
