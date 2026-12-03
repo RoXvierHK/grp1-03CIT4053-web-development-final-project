@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<users>
+  <user>
+    <id>u_6b11a45da58e37.23015929</id>
+    <username>patrick_test</username>
+    <email>patrick_test@gmail.com</email>
+    <password_hash>$2y$12$vro1dBi99MTv9o3E0zhbjec9TWyxnoIcymY31n0tW0fPUAJsIRZFu</password_hash>
+    <created_at>2026-12-04T01:18:21+08:00</created_at>
+    <reset_code_hash></reset_code_hash>
+    <reset_expires_at></reset_expires_at>
+  </user>
+</users>
