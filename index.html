@@ -1254,47 +1254,98 @@
       <div class="home-content">
         <h1 class="visually-hidden">IKEA Hong Kong</h1>
         <!-- Browse featured product categories before the homepage promotions. -->
-        <nav
-          class="home-category-strip d-flex gap-3 py-2 mb-3 overflow-x-auto"
-          aria-label="Featured product categories"
-        >
-          <a href="https://www.bilibili.com/video/BV1qta76fEog/">
-            <img
-              src="img/home/categories/bestseller.webp"
-              width="80"
-              height="80"
-              alt=""
-            />
-            <span>Bestseller</span>
-          </a>
-          <a href="products.html">
-            <img
-              src="img/home/categories/sofas.webp"
-              width="80"
-              height="80"
-              alt=""
-            />
-            <span>Sofa &amp; sofa beds</span>
-          </a>
-          <a href="https://www.bilibili.com/video/BV1eMEn6AEo8/">
-            <img
-              src="img/home/categories/storage.webp"
-              width="80"
-              height="80"
-              alt=""
-            />
-            <span>Storage</span>
-          </a>
-          <a href="https://www.youtube.com/watch?v=FR7wOGyAzpw">
-            <img
-              src="img/home/categories/beds.webp"
-              width="80"
-              height="80"
-              alt=""
-            />
-            <span>Beds &amp; mattresses</span>
-          </a>
-        </nav>
+        <div class="home-category-carousel mb-3">
+          <nav
+            class="home-category-strip d-flex flex-nowrap gap-3 py-2 overflow-x-auto"
+            id="home-category-strip"
+            aria-label="Featured product categories"
+          >
+            <a href="https://www.bilibili.com/video/BV1qta76fEog/">
+              <img src="img/home/categories/bestseller.webp" width="80" height="80" alt="" />
+              <span>Bestseller</span>
+            </a>
+            <a href="products.html">
+              <img src="img/home/categories/sofas.webp" width="80" height="80" alt="" />
+              <span>Sofa &amp; sofa beds</span>
+            </a>
+            <a href="https://www.bilibili.com/video/BV1eMEn6AEo8/">
+              <img src="img/home/categories/storage.webp" width="80" height="80" alt="" />
+              <span>Storage</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=FR7wOGyAzpw">
+              <img src="img/home/categories/beds.webp" width="80" height="80" alt="" />
+              <span>Beds &amp; mattresses</span>
+            </a>
+            <a href="https://www.bilibili.com/video/BV1oWt36YEcH/">
+              <img src="img/home/categories/office.webp" width="80" height="80" alt="" />
+              <span>Office furniture &amp; accessories</span>
+            </a>
+            <a href="https://www.bilibili.com/video/BV1Dx41127T2/">
+              <img src="img/home/categories/dining.webp" width="80" height="80" alt="" />
+              <span>Dining furniture</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=S61ENc51Z1Q">
+              <img src="img/home/categories/kitchen.webp" width="80" height="80" alt="" />
+              <span>Kitchen furniture &amp; accessories</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=J---aiyznGQ">
+              <img src="img/home/categories/bathroom.webp" width="80" height="80" alt="" />
+              <span>Bathroom furniture &amp; accessories</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=xaPepCVepCg">
+              <img src="img/home/categories/childrens-ikea.webp" width="80" height="80" alt="" />
+              <span>Children&#x27;s IKEA</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=Tx1XIm6q4r4">
+              <img src="img/home/categories/outdoor.webp" width="80" height="80" alt="" />
+              <span>Outdoor furniture &amp; accessories</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=aaiDvWY2jXM">
+              <img src="img/home/categories/laundry.webp" width="80" height="80" alt="" />
+              <span>Laundry &amp; cleaning</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=S61ENc51Z1Q">
+              <img src="img/home/categories/lighting.webp" width="80" height="80" alt="" />
+              <span>Lighting &amp; home electronics</span>
+            </a>
+            <a href="https://www.bilibili.com/video/BV1Dx41127T2/">
+              <img src="img/home/categories/home-textiles.webp" width="80" height="80" alt="" />
+              <span>Home textiles &amp; rugs</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=xaPepCVepCg">
+              <img src="img/home/categories/decoration.webp" width="80" height="80" alt="" />
+              <span>Decoration</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=S61ENc51Z1Q">
+              <img src="img/home/categories/kitchen-electronics.webp" width="80" height="80" alt="" />
+              <span>Kitchen electronics</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=J---aiyznGQ">
+              <img src="img/home/categories/swedish-food-market.webp" width="80" height="80" alt="" />
+              <span>IKEA Swedish Food Market</span>
+            </a>
+            <a href="products.html">
+              <img src="img/home/categories/all-products.webp" width="80" height="80" alt="" />
+              <span>All products</span>
+            </a>
+          </nav>
+          <!-- Synchronize horizontal category scrolling with a custom IKEA-style trackbar on overflow. -->
+          <div class="home-category-scrollbar" hidden>
+            <div
+              class="home-category-scrollbar-track"
+              role="scrollbar"
+              tabindex="0"
+              aria-label="Scroll featured product categories"
+              aria-controls="home-category-strip"
+              aria-orientation="horizontal"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="home-category-scrollbar-thumb"></div>
+            </div>
+          </div>
+        </div>
         <!-- End of featured product categories. -->
         <div class="row g-3 mb-3">
           <div class="col-12 col-md-6">
@@ -1620,5 +1671,7 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
+    <!-- Synchronize the homepage category strip and its custom black scrollbar. -->
+    <script src="js/home-category-strip.js" defer></script>
   </body>
 </html>
