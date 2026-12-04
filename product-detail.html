@@ -1,3 +1,14 @@
+<!--
+  Assignment: Final Project Part I
+  Project: IKEA Hong Kong Website
+  Scope: Build responsive, interconnected static pages with HTML, CSS, and Bootstrap.
+  Group: 1
+  Members:
+    ZHAO Yuheng    (Student ID: 24545131)
+    CAI Peijia     (Student ID: 25522310)
+    CHAN Pak Ching (Student ID: 25529697)
+  Date: 2026-12-04
+-->
 <!doctype html>
 <html lang="en">
   <head>
@@ -14,25 +25,672 @@
     />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/home-layout.css" />
+    <link rel="stylesheet" href="css/site-header.css" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
-    <!-- ========================================== -->
-    <!-- Start of Main Navigation                   -->
-    <!-- ========================================== -->
-    <!-- 请把你 products.html 里的 <nav> 整段复制到这里替换 -->
-    <nav class="home-nav" aria-label="Main navigation">
-      <div class="container py-3">
-        <a href="products.html" class="text-decoration-none fw-bold"
-          >IKEA Hong Kong</a
-        >
+    <!-- Begin shared site header: service bar, toolbar, desktop navigation, and IKEA HK 3-panel sidebar drawer. -->
+    <header class="site-header" id="top">
+      <div class="site-service d-none d-lg-block">
+        <div class="shell d-flex align-items-center">
+          <div class="site-languages" aria-label="Language">
+            <span lang="en">EN</span>
+            <a href="https://www.ikea.com.hk/zh" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+          </div>
+          <a
+            class="site-announcement"
+            href="https://www.ikea.com.hk/en/customerservice/about-service/pick-up-service"
+          >
+            New at IKEA Causeway Bay! Free pick up in stores on orders over $150
+            - earliest next-day pickup available
+          </a>
+        </div>
       </div>
-    </nav>
-    <!-- End of Main Navigation -->
 
-    <!-- ========================================== -->
-    <!-- Start of Product Detail Main Content       -->
-    <!-- ========================================== -->
+      <div class="site-header-bar">
+        <div class="shell">
+          <div class="site-toolbar d-flex align-items-center flex-wrap flex-lg-nowrap">
+            <button
+              class="site-icon site-menu-button order-last"
+              type="button"
+              data-open-drawer="main"
+              aria-controls="site-menu"
+              aria-label="Open menu"
+            >
+              <img src="img/header-menu.svg" width="24" height="24" alt="" />
+            </button>
+            <a class="site-logo me-auto me-lg-0" href="index.html" aria-label="IKEA Hong Kong home">
+              <img src="img/ikea-hk-logo.svg" width="75" alt="IKEA" />
+            </a>
+
+            <button
+              class="site-icon d-lg-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#site-search"
+              aria-controls="site-search"
+              aria-expanded="false"
+              aria-label="Toggle search"
+            >
+              <img src="img/header-search.svg" width="24" height="24" alt="" />
+            </button>
+            <div class="site-search collapse d-lg-block" id="site-search">
+              <form
+                class="d-flex align-items-center rounded-pill"
+                role="search"
+                method="get"
+                action="https://www.ikea.com.hk/en/search"
+              >
+                <button class="site-icon" type="submit" aria-label="Submit search">
+                  <img src="img/header-search.svg" width="24" height="24" alt="" />
+                </button>
+                <label class="visually-hidden" for="site-query">Search IKEA Hong Kong</label>
+                <input id="site-query" type="search" name="q" placeholder="Search..." required />
+              </form>
+            </div>
+
+            <a class="site-icon site-account" href="login.html" aria-label="Hej! Log in or sign up">
+              <img src="img/header-account.svg" width="24" height="24" alt="" />
+              <span class="d-none d-lg-inline">Hej! Log in or sign up</span>
+            </a>
+            <a class="site-icon" href="https://www.ikea.com.hk/en/shoppinglist" aria-label="Wishlist">
+              <img src="img/header-wishlist.svg" width="24" height="24" alt="" />
+            </a>
+            <a class="site-icon" href="https://www.ikea.com.hk/en/shoppingcart" aria-label="Shopping bag">
+              <img src="img/header-bag.svg" width="24" height="24" alt="" />
+            </a>
+          </div>
+
+          <!-- Primary desktop navigation: Products and Rooms open the left sidebar drawer; the remaining 6 link directly. -->
+          <nav class="site-categories d-none d-lg-flex flex-wrap" aria-label="Shop by category">
+            <button type="button" class="category-trigger" data-open-drawer="products" aria-controls="site-menu">
+              Products
+            </button>
+            <button type="button" class="category-trigger" data-open-drawer="rooms" aria-controls="site-menu">
+              Rooms
+            </button>
+            <a href="https://www.ikea.com.hk/en/inspirations">Inspiration</a>
+            <a href="https://www.ikea.com.hk/en/page/newitems">New</a>
+            <a href="https://www.ikea.com.hk/en/campaign/new-lower-price">New lower price</a>
+            <a href="https://www.ikea.com.hk/en/ikea-food">Swedish food</a>
+            <a href="https://www.ikea.com.hk/en/offer/all-offers">All offer items</a>
+            <a href="https://www.ikea.com.hk/en/customerservice/about-shopping/yuu-rewards-club">yuu exclusive offer</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Pinned desktop left-gutter menu button revealed once scrolled past the header toolbar. -->
+      <button
+        type="button"
+        class="site-floating-menu-btn"
+        data-open-drawer="main"
+        aria-controls="site-menu"
+        aria-label="Open menu"
+      >
+        <img src="img/header-menu.svg" width="24" height="24" alt="" />
+      </button>
+
+      <!-- IKEA HK 3-panel left navigation drawer (Main, Products + 3rd-level flyout, Rooms 2-column grid). -->
+      <aside
+        class="offcanvas offcanvas-start ikea-drawer"
+        tabindex="-1"
+        id="site-menu"
+        aria-label="Site navigation menu"
+      >
+        <div class="ikea-drawer__header">
+          <button
+            type="button"
+            class="ikea-drawer__close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <a class="ikea-drawer__logo" href="index.html" aria-label="IKEA Hong Kong home">
+            <img src="img/ikea-hk-logo.svg" width="90" alt="IKEA" />
+          </a>
+        </div>
+
+        <div class="offcanvas-body ikea-drawer__body">
+          <!-- Main hamburger drawer panel. -->
+          <div class="ikea-drawer__panel" data-drawer-view="main">
+            <ul class="ikea-drawer__main-primary">
+              <li>
+                <button type="button" class="ikea-drawer__main-trigger" data-switch-panel="products">
+                  Products
+                </button>
+              </li>
+              <li>
+                <button type="button" class="ikea-drawer__main-trigger" data-switch-panel="rooms">
+                  Rooms
+                </button>
+              </li>
+            </ul>
+            <ul class="ikea-drawer__main-links">
+              <li><a href="https://www.ikea.com.hk/en/inspirations">Inspiration</a></li>
+              <li><a href="https://www.ikea.com.hk/en/page/newitems">New</a></li>
+              <li><a href="https://www.ikea.com.hk/en/campaign/new-lower-price">New lower price</a></li>
+              <li><a href="https://www.ikea.com.hk/en/ikea-food">Swedish food</a></li>
+              <li><a href="https://www.ikea.com.hk/en/offer/all-offers">All offer items</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-shopping/yuu-rewards-club">yuu exclusive offer</a></li>
+              <li>
+                <a
+                  class="ikea-drawer__notice-link"
+                  href="https://www.ikea.com.hk/en/customerservice/about-service/pick-up-service"
+                >
+                  New at IKEA Causeway Bay! Free pick up in stores on orders over $150 - earliest next-day pickup available
+                </a>
+              </li>
+            </ul>
+            <div class="ikea-drawer__utility">
+              <a class="ikea-drawer__login-btn" href="login.html">Login or Register</a>
+              <div class="dropdown">
+                <button
+                  type="button"
+                  class="ikea-drawer__lang-btn dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <span>English</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item active" href="index.html" lang="en">English</a></li>
+                  <li><a class="dropdown-item" href="https://www.ikea.com.hk/zh" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products drawer panel with All Products link (products.html), featured campaigns, and 3rd-level flyouts. -->
+          <div class="ikea-drawer__panel ikea-drawer__panel--products" data-drawer-view="products" hidden>
+            <div class="ikea-drawer__products-layout">
+              <div class="ikea-drawer__products-primary">
+                <button type="button" class="ikea-drawer__back" data-drawer-back="main" aria-label="Back to main menu">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <a class="ikea-drawer__panel-title" href="products.html">Products</a>
+                <ul class="ikea-drawer__featured-list">
+                  <li><a href="https://www.ikea.com.hk/en/online-shopping/store-organize-livingroom">Make space for what you love - Get your living room ready for every gathering</a></li>
+                  <li><a href="https://www.ikea.com.hk/en/collections/ikea-xbox-yxstaby">IKEA x XBOX YXSTABY collection</a></li>
+                  <li><a href="https://www.ikea.com.hk/en/rooms/bedroom#cozy">Cozy seasonal bedding</a></li>
+                  <li><a href="https://www.ikea.com.hk/en/collections/vinterfint">VINTERFINT &amp; STRÅLA Christmas collection</a></li>
+                  <li><a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=xdbAniWKj0GzhBx3xVWEwmNf-fs61BZMkf0IHhIuefdUNlBROThGSlI4TDFPUUxaUjJQS1BBTTkzNiQlQCN0PWcu&amp;route=shorturl">Real Nordmann Fir Christmas Tree Online Order Form</a></li>
+                  <li><a href="https://www.ikea.com.hk/en/zh/collections/alptall">ALPTALL Himalayas children&#x27;s collection</a></li>
+                  <li><a href="https://www.ikea.com.hk/en/online-shopping/valued-items">Under $50 Picks</a></li>
+                  <li><a href="https://www.ikea.com.hk/en/collections">All collections</a></li>
+                </ul>
+                <ul class="ikea-drawer__cat-list">
+                  <li><a href="https://www.ikea.com.hk/en/online-shopping/bestseller">Bestseller</a></li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-1" aria-expanded="false">
+                      <span>Sofas &amp; sofa-beds</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-2" aria-expanded="false">
+                      <span>Storage</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-3" aria-expanded="false">
+                      <span>Beds &amp; mattresses</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-4" aria-expanded="false">
+                      <span>Office furniture &amp; accessories</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-5" aria-expanded="false">
+                      <span>Dining</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-6" aria-expanded="false">
+                      <span>Kitchen furniture &amp; accessories</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-7" aria-expanded="false">
+                      <span>Bathroom furniture &amp; accessories</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-8" aria-expanded="false">
+                      <span>Children&#39;s IKEA</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-9" aria-expanded="false">
+                      <span>Outdoor furniture &amp; accessories</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-10" aria-expanded="false">
+                      <span>Laundry &amp; cleaning</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-11" aria-expanded="false">
+                      <span>Lighting &amp; Home electronics</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-12" aria-expanded="false">
+                      <span>Home textiles</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="ikea-drawer__cat-btn" data-subpanel-target="subcat-13" aria-expanded="false">
+                      <span>Decoration</span>
+                      <svg class="ikea-drawer__cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                  <li><a href="https://www.ikea.com.hk/en/rooms/ikea-swedish-food-market">IKEA Swedish Food Market</a></li>
+                </ul>
+              </div>
+              <div class="ikea-drawer__subpanel-wrap">
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-1" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/products/sofas-and-armchairs">Sofas &amp; sofa-beds</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/sofas-and-armchairs/sofas">Sofas</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/sofas-and-armchairs/sofa-beds">Sofa beds</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/sofas-and-armchairs/footstools">Footstools</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/page/chaise-longues">Chaise longues</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/beds/day-beds">Day beds</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/sofas-and-armchairs/sofa-covers-and-accessories">Covers and accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/coffee-and-side-table/coffee-and-side-tables">Coffee table</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-2" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/storage">Storage</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/rooms/storage">Cabinets</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/storage">Open shelving units</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/bookcase/bookcases">Bookcases</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/tv-and-media-furniture/tv-and-media-furniture">TV benches</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/storage">Wardrobes &amp; accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/kitchen-cabinets-and-worktops/kitchen-small-furniture-and-trolley">Trolley</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/storage">Workspace storage &amp; accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-furniture/outdoor-approved-storage">Outdoor storage</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/shoe-cabinets-shoe-racks-and-organisers/shoe-cabinets-and-shoe-racks">Shoe cabinets &amp; shoe racks</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/office-storage-furniture/storage-boxes-and-baskets">Storage boxes &amp; baskets</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/storage">Small storage</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/storage">Wall organisation</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/bags-and-travel-accessories">Bags</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-3" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/product/beds-mattresses">Beds &amp; mattresses</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://planner.ikea.com.hk/addon-app/guida/comfort-guide/web/latest/hk/en/">IKEA comfort guide</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/online-shopping/how-to-choose-mattress">How to choose mattress</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/bedroom/how-to/how-to-choose-a-duvet">How to choose a duvet</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/bedroom/how-to/how-to-choose-a-pillow">How to choose the right pillow for you</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/rooms/bedroom/how-to/how-to-get-better-sleep-6-keys-to-quality-slumber">How to get better sleep – 6 keys to quality slumber</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/mattresses-and-accessories">Mattresses &amp; accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/beds">Beds</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/duvets-and-pillows">Pillows &amp; duvets</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/bed-linen">Bed linen</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/mattresses-and-accessories/mattress-and-pillow-protectors">Mattress &amp; pillow protectors</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-4" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/workspace">Office furniture &amp; accessories</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/how-to-choose-ergonomic-office-furniture">How to choose ergonomic office furniture</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/online-shopping/ergonomic-chair">How to choose an ergonomic chair</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/work-desks">Work desks</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/work-chairs">Work chairs</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/gaming-collection">Gaming collection</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/office-storage-furniture">Office storage furniture</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/workspace-accessories">Workspace accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/workspace-lighting">Workspace lighting</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-5" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/dining">Dining</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/dining-tables-and-sets">Dining tables</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/dining-chairs">Dining chairs</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/dining-tables-and-sets/dining-sets">Dining sets</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/tableware">Tableware</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-6" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/kitchen">Kitchen furniture &amp; accessories</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/kitchen-cabinets-and-worktops">Kitchen furniture</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/storing-and-washing/food-containers">Food containers &amp; resealable bags</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/cooking-tools">Cooking tools</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/storing-and-washing/washing-up">Washing up</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/tableware">Tableware</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/kitchen-cabinets-and-worktops/kitchen-small-furniture-and-trolley">Trolleys &amp; step stools</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/storing-and-washing/food-and-cooking-utensil-organisers">Food &amp; cooking utensil organisers</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/kitchen-taps-and-sinks">Kitchen taps &amp; sinks</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/kitchen-appliances">Kitchen appliances</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/waste-sorting-bins-and-bags/waste-sorting-bins-and-bags">Waste sorting bins &amp; bags</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-7" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/bathroom-and-water">Bathroom furniture &amp; accessories</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/bathroom-furniture">Bathroom furniture</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/bathroom-organisers-and-accessories">Bathroom organisers &amp; accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/sink-shower-and-bath-tap">Sink, shower and bath tap</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/bathroom-textiles">Bathroom mats &amp; towels</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/cleaning---cleaning-accessories/cleaning---cleaning-accessories">Cleaning &amp; cleaning accessories</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-8" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/childrens-ikea">Children&#39;s IKEA</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/childrens-storage---organisation/trofast-storage-series">TROFAST storage series</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/childrens-storage---organisation/smastad-system">SM&#197;STAD system</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/safety-at-home">Keeping safety in mind at home</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/childrens-sleep-furniture-bath-and-care">Childrens sleep furniture, bath and care</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/kids-storage-and-study">Children&#39;s storage and study</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/kids-toys">Children&#39;s play</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/baby">Baby</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-9" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/outdoor">Outdoor furniture &amp; accessories</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/rooms/outdoor/how-to/how-to-calculate-how-much-decking-you-need">How to calculate how much decking you need</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-furniture">Outdoor furniture</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/parasols-gazebos-and-accessories/parasols-and-protections">Parasols &amp; protections</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/parasols-gazebos-and-accessories/outdoor-flooring">Outdoor flooring</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-cooking/outdoor-cooking">Outdoor cooking</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-decoration">Outdoor decoration</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-furniture/outdoor-cushions">Outdoor cushions</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-textiles/outdoor-rugs">Outdoor rugs</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-lighting/outdoor-lighting">Outdoor lighting</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-10" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/all-products">Laundry &amp; cleaning</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/waste-sorting-bins-and-bags/waste-sorting-bins-and-bags">Waste sorting bins and bags</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/storing-and-washing/washing-up">Organisers and washing-up</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/care-and-repair/cleaning---cleaning-accessories">Cleaning accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/cleaning---laundry/laundry---laundry-accessories">Laundry accessories</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-11" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/all-products">Lighting &amp; Home electronics</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/rooms/lighting-and-home-electronics">Lighting</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/led-light-bulbs/led-light-bulbs">LED Light bulbs</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/electronics-and-accessories">Electronics &amp; accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/multi-purpose-lighting/multi-purpose-lighting">Multi purpose lighting</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/bedroom-lighting/children's-lighting">Childrens lighting</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/outdoor-lighting/outdoor-lighting">Outdoor lighting</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/seasonal-lighting/seasonal-lighting">Seasonal lighting</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-12" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/product/home-textiles">Home textiles</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/curtains-and-blinds">Curtains, blinds &amp; accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/rugs-door-mats-and-accessories">Rugs, door mats &amp; accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/cushions-and-accessories/cushions-and-cushion-covers">Cushions and cushion covers</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/cushions-and-accessories/throws">Throws</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/dining-chairs/chairpads">Chair pads</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/curtains-and-blinds/fabrics">Fabrics</a></li>
+                  </ul>
+                </div>
+                <div class="ikea-drawer__subpanel" data-subpanel="subcat-13" hidden>
+                  <button type="button" class="ikea-drawer__sub-back" data-drawer-back="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Back to Products</span>
+                  </button>
+                  <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms/decoration">Decoration</a>
+                  <ul class="ikea-drawer__sub-list">
+                      <li><a href="https://www.ikea.com.hk/en/products/decoration/mirrors">Mirrors</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/frames-and-wall-decoration/frames-and-wall-decoration">Frames &amp; wall decoration</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/pictures/pictures">Pictures</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/decoration/candles-and-home-fragrance">Candles &amp; home fragrance</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/candleholders/candleholders">Candleholders</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/artificial-plants/artificial-plants">Artificial plants</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/artificial-flowers/artificial-flowers">Artificial flowers</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/plant-pots/plant-pots">Plant pots</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/plant-stands-and-accessories/plant-stands-and-accessories">Plant stands and accessories</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/vases-and-bowls/vases-and-bowls">Vases &amp; bowls</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/plants/plants">Plants</a></li>
+                      <li><a href="https://www.ikea.com.hk/en/products/clocks/clocks">Clocks</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rooms drawer panel displaying IKEA HK's 15 room cards in a 2-column thumbnail grid. -->
+          <div class="ikea-drawer__panel" data-drawer-view="rooms" hidden>
+            <button type="button" class="ikea-drawer__back" data-drawer-back="main" aria-label="Back to main menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <a class="ikea-drawer__panel-title" href="https://www.ikea.com.hk/en/rooms">Rooms</a>
+            <ul class="ikea-drawer__rooms-grid">
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/bedroom">
+                <img src="img/header/rooms/bedroom.webp" width="132" height="74" alt="" />
+                <span>Bedroom</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/living-room">
+                <img src="img/header/rooms/living-room.webp" width="132" height="74" alt="" />
+                <span>Living room</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/workspace">
+                <img src="img/header/rooms/workspace.webp" width="132" height="74" alt="" />
+                <span>Workspace</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/dining">
+                <img src="img/header/rooms/dining.webp" width="132" height="74" alt="" />
+                <span>Dining</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/childrens-ikea">
+                <img src="img/header/rooms/childrens-ikea.webp" width="132" height="74" alt="" />
+                <span>Childrens IKEA</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/storage">
+                <img src="img/header/rooms/storage.webp" width="132" height="74" alt="" />
+                <span>Storage</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/kitchen">
+                <img src="img/header/rooms/kitchen.webp" width="132" height="74" alt="" />
+                <span>Kitchen</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/bathroom-and-water">
+                <img src="img/header/rooms/bathroom.webp" width="132" height="74" alt="" />
+                <span>Bathroom and Water</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/lighting-and-home-electronics">
+                <img src="img/header/rooms/lighting.webp" width="132" height="74" alt="" />
+                <span>Lighting and Home electronics</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/decoration">
+                <img src="img/header/rooms/decoration.webp" width="132" height="74" alt="" />
+                <span>Decoration</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/outdoor">
+                <img src="img/header/rooms/outdoor.webp" width="132" height="74" alt="" />
+                <span>Outdoor</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/laundry">
+                <img src="img/header/rooms/laundry.webp" width="132" height="74" alt="" />
+                <span>Laundry</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/hallway">
+                <img src="img/header/rooms/hallway.webp" width="132" height="74" alt="" />
+                <span>Hallway</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/travel">
+                <img src="img/header/rooms/travel.webp" width="132" height="74" alt="" />
+                <span>Travel</span>
+              </a>
+            </li>
+            <li>
+              <a class="ikea-drawer__room-card" href="https://www.ikea.com.hk/en/rooms/ikea-swedish-food-market">
+                <img src="img/header/rooms/swedish-food-market.webp" width="132" height="74" alt="" />
+                <span>IKEA Swedish Food Market</span>
+              </a>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </header>
+    <!-- End of shared site header. -->
+
     <main class="shell flex-grow-1 my-5">
       <div class="container">
         <!-- Back to products link -->
@@ -81,17 +739,254 @@
         </div>
       </div>
     </main>
-    <!-- End of Product Detail Main Content -->
 
-    <!-- ========================================== -->
-    <!-- Start of Footer                            -->
-    <!-- ========================================== -->
-    <!-- 请把你 products.html 里的 <footer> 整段复制到这里替换 -->
-    <footer class="py-4 bg-light mt-auto">
-      <div class="container text-center text-muted">
-        <small>&copy; 2026 IKEA Hong Kong Group 1 Project</small>
+    <!-- Global Back-to-top bar: centered divider link on mobile/tablet, fixed left-gutter button on desktop. -->
+    <div class="shell back-to-top-wrap">
+      <a id="back-to-top" class="site-back-to-top" href="#top" aria-label="Back to top">
+        <span class="site-back-to-top__icon" aria-hidden="true"></span>
+        <span class="site-back-to-top__label">Back to top</span>
+      </a>
+    </div>
+
+    <!-- Begin shared site footer: service highlights, 4 link columns, social & payment row, language switcher, and legal bar. -->
+    <footer class="home-footer">
+      <div class="shell footer-main-links">
+        <div class="row g-0 footer-columns-row">
+          <div class="col-12 col-md-4 footer-group footer-service-col">
+            <section class="mb-4">
+              <h2>Home planning service</h2>
+              <p>
+                IKEA provides a one-stop professional home planning advice, and
+                provides a variety of professional services to display your
+                favorite furniture and home accessories so that you can make
+                better use of the space in your home.
+              </p>
+              <a
+                class="btn btn-dark btn-sm rounded-pill"
+                href="https://www.ikea.com.hk/en/campaign/home-planning-service"
+                aria-label="Learn more about Home planning service"
+                >Learn more</a
+              >
+            </section>
+            <section class="mb-4">
+              <h2>IKEA for Business</h2>
+              <p>
+                From remote products orders, interior planning to delivery and
+                assembly, we are here for commercial clients at every stage.
+              </p>
+              <a
+                class="btn btn-dark btn-sm rounded-pill"
+                href="https://www.ikea.com.hk/en/ikea-for-business/index"
+                aria-label="Learn more about IKEA for Business"
+                >Learn more</a
+              >
+            </section>
+          </div>
+          <section class="col-12 col-md-2 footer-group footer-group--collapsible">
+            <h2>
+              <span class="d-none d-md-inline">Services</span>
+              <button
+                class="footer-collapse-btn d-md-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#footer-services"
+                aria-expanded="false"
+                aria-controls="footer-services"
+              >
+                <span>Services</span>
+                <svg class="footer-collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </h2>
+            <ul id="footer-services" class="footer-links collapse d-md-block">
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-service/delivery">Delivery service</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-service/pick-up-service">Pick-up service</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-service/assembly">Assembly service</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-service/installation-services">Installation service</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-service/disposal-of-old-furniture-service">Old Furniture Removal</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice">See all services</a></li>
+            </ul>
+          </section>
+          <section class="col-12 col-md-2 footer-group footer-group--collapsible">
+            <h2>
+              <span class="d-none d-md-inline">Help</span>
+              <button
+                class="footer-collapse-btn d-md-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#footer-help"
+                aria-expanded="false"
+                aria-controls="footer-help"
+              >
+                <span>Help</span>
+                <svg class="footer-collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </h2>
+            <ul id="footer-help" class="footer-links collapse d-md-block">
+              <li><a href="https://www.ikea.com.hk/en/customerservice/index">Customer services</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-shopping/return-policy">Exchange &amp; Return policy</a></li>
+              <li><a href="https://www.ikea.com.hk/en/ikea-planner">Planning tools</a></li>
+              <li><a href="https://www.ikea.com.hk/en/customerservice/about-product/guarantees-and-warranties">Product Guarantees</a></li>
+              <li><a href="contact.html">Contact us</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="https://www.ikea.com.hk/en/rescheduling/tracking">Track &amp; Manage order</a></li>
+              <li><a href="https://www.ikea.com.hk/en/recalls">Product Recalls</a></li>
+            </ul>
+          </section>
+          <section class="col-12 col-md-2 footer-group footer-group--collapsible">
+            <h2>
+              <span class="d-none d-md-inline">About</span>
+              <button
+                class="footer-collapse-btn d-md-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#footer-about"
+                aria-expanded="false"
+                aria-controls="footer-about"
+              >
+                <span>About</span>
+                <svg class="footer-collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </h2>
+            <ul id="footer-about" class="footer-links collapse d-md-block">
+              <li><a href="https://www.ikea.com.hk/en/about/about-us">About us</a></li>
+              <li><a href="https://www.ikea.com.hk/en/about/working-at-the-ikea-group">Working at IKEA</a></li>
+              <li><a href="https://www.ikea.com.hk/en/about/people-and-planet">People &amp; planet</a></li>
+              <li><a href="https://www.ikea.com.hk/en/where-are-we">Store locator</a></li>
+              <li><a href="https://www.ikea.com.hk/en/ikea-food">IKEA food</a></li>
+              <li><a href="https://www.ikea.com.hk/en/campaign/ikea-app">IKEA APP</a></li>
+            </ul>
+          </section>
+          <section class="col-12 col-md-2 footer-group footer-group--collapsible">
+            <h2>
+              <span class="d-none d-md-inline">Popular Products</span>
+              <button
+                class="footer-collapse-btn d-md-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#footer-popular-products"
+                aria-expanded="false"
+                aria-controls="footer-popular-products"
+              >
+                <span>Popular Products</span>
+                <svg class="footer-collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </h2>
+            <ul id="footer-popular-products" class="footer-links collapse d-md-block">
+              <li><a href="https://www.ikea.com.hk/en/products/mattresses-and-accessories">Mattresses and accessories</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/sofas-and-armchairs/sofas">Sofas</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/beds">Beds</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/wardrobes-and-chest-of-drawers/wardrobes">Wardrobes</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/sofas-and-armchairs/sofa-beds">Sofa beds</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/bookcase/bookcases">Bookcases</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/childrens-sleep-furniture-bath-and-care/childrens-beds-and-mattresses">Children&#x27;s beds and mattresses</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/wardrobes-and-chest-of-drawers/wardrobe---pax-system">PAX Wardrobe system</a></li>
+              <li><a href="https://www.ikea.com.hk/en/products/work-desks/home-desks">Home desks</a></li>
+              <li><a href="products.html">Explore More Product</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Footer social icons, accepted payment methods, and language switcher pill. -->
+        <div class="footer-meta-row">
+          <div class="footer-meta-left">
+            <div class="footer-social-list" aria-label="IKEA Hong Kong social media">
+              <a class="footer-social-btn footer-social-btn--facebook" href="https://www.facebook.com/IKEAhongkong" target="_blank" rel="noopener" aria-label="Facebook"><span aria-hidden="true"></span></a>
+              <a class="footer-social-btn footer-social-btn--instagram" href="https://www.instagram.com/ikeahongkong" target="_blank" rel="noopener" aria-label="Instagram"><span aria-hidden="true"></span></a>
+              <a class="footer-social-btn footer-social-btn--youtube" href="https://www.youtube.com/channel/UCcQ5WlinXufbKizIJHlI4LQ" target="_blank" rel="noopener" aria-label="YouTube"><span aria-hidden="true"></span></a>
+              <a class="footer-social-btn footer-social-btn--whatsapp" href="https://bit.ly/4aM90ks" target="_blank" rel="noopener" aria-label="WhatsApp"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20.23" height="31.99" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" /></svg></span></a>
+            </div>
+            <div class="footer-payment-list" aria-label="Accepted payment methods">
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="Visa">
+                <img src="img/footer/visa.svg" width="46" height="30" alt="Visa" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="MasterCard">
+                <img src="img/footer/mastercard.svg" width="45" height="30" alt="MasterCard" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="American Express">
+                <img src="img/footer/amex.svg" width="30" height="30" alt="American Express" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="WeChat Pay">
+                <img src="img/footer/wechatpay.svg" width="46" height="30" alt="WeChat Pay" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="AlipayHK">
+                <img src="img/footer/alipay.svg" width="46" height="30" alt="AlipayHK" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="PayMe">
+                <img src="img/footer/payme.svg" width="46" height="30" alt="PayMe" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="Octopus">
+                <img src="img/footer/octopus.svg" width="46" height="30" alt="Octopus" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-service/financing" aria-label="BoC Pay">
+                <img src="img/footer/bocpay.svg" width="30" height="30" alt="BoC Pay" />
+              </a>
+              <a class="footer-payment-badge" href="https://www.ikea.com.hk/en/customerservice/about-shopping/ikea-gift-card" aria-label="IKEA Gift Card">
+                <i class="footer-gift-icon" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="dropdown footer-lang-wrap">
+            <button
+              type="button"
+              class="footer-lang-btn dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <span>English</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item active" href="index.html" lang="en">English</a></li>
+              <li><a class="dropdown-item" href="https://www.ikea.com.hk/zh" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom copyright and legal links bar matching IKEA HK's footerMainLegal. -->
+      <div class="shell footer-legal-shell">
+        <div class="footer-legal">
+          <p class="footer-legal__copy">&copy; Inter IKEA Systems B.V. 2026</p>
+          <ul class="footer-legal__links">
+            <li><a href="https://www.ikea.com.hk/en/customerservice/about-shopping/terms-and-conditions/privacy-policy">Privacy Policy</a></li>
+            <li><a href="https://www.ikea.com.hk/en/customerservice/about-shopping/terms-and-conditions/terms-of-use">Terms of use</a></li>
+            <li><a href="https://www.ikea.com.hk/en/cookie-policy">Cookie Policy</a></li>
+          </ul>
+        </div>
       </div>
     </footer>
-    <!-- End of Footer -->
+    <!-- End of shared site footer. -->
+
+    <!-- Floating customer service chat button matching IKEA HK's bottom-right yellow shortcut. -->
+    <a
+      class="home-chat-button"
+      href="contact.html"
+      aria-label="Chat with IKEA customer service"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M19 4C20.6569 4 22 5.34315 22 7V14C22 15.6569 20.6569 17 19 17H12.4105L8.41366 21H6V17H5C3.34315 17 2 15.6569 2 14V7C2 5.34315 3.34315 4 5 4H19ZM20 7C20 6.44772 19.5523 6 19 6H5C4.44772 6 4 6.44772 4 7V14C4 14.5523 4.44772 15 5 15H8V18.5845L11.5817 15H19C19.5523 15 20 14.5523 20 14V7Z"
+          fill="#111111"
+        />
+      </svg>
+    </a>
+    <!-- Bootstrap powers dropdowns, collapsible footer lists, search toggle, and navigation drawer. -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Shared drawer panels, pinned scroll menu, back-to-top button, and hotspot popovers. -->
+    <script src="js/site-shell.js" defer></script>
   </body>
 </html>
