@@ -95,11 +95,11 @@ unset($_SESSION['contact_sent']);
 $pageTitle = 'Contact Us | IKEA Hong Kong';
 require __DIR__ . '/includes/header.php';
 ?>
-    <!-- Present the Contact Us main content with breadcrumb, FAQ link, support channels, and enquiry form. -->
-    <main class="shell flex-grow-1 py-4">
+    <!-- Present the Contact Us main content with breadcrumb, FAQ banner, support channels, and enquiry form. -->
+    <main class="shell flex-grow-1 contact-page">
       <!-- Display breadcrumb navigation so users can trace and return to the homepage. -->
       <nav aria-label="Breadcrumb">
-        <ol class="breadcrumb small">
+        <ol class="breadcrumb site-breadcrumb">
           <li class="breadcrumb-item"><a href="index.php">Home</a></li>
           <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
         </ol>

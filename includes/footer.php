@@ -19,6 +19,14 @@
 */
 $extraJs = $extraJs ?? [];
 ?>
+    <!-- Global Back-to-top bar: centered divider link on mobile/tablet, fixed left-gutter button on desktop. -->
+    <div class="shell back-to-top-wrap">
+      <a id="back-to-top" class="site-back-to-top" href="#top" aria-label="Back to top">
+        <span class="site-back-to-top__icon" aria-hidden="true"></span>
+        <span class="site-back-to-top__label">Back to top</span>
+      </a>
+    </div>
+
     <!-- Begin shared site footer: service highlights, 4 link columns, social & payment row, language switcher, and legal bar. -->
     <footer class="home-footer">
       <div class="shell footer-main-links">
