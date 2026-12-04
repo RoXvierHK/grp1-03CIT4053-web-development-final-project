@@ -689,12 +689,43 @@
     </header>
     <!-- End of shared site header. -->
 
-    <main class="shell flex-grow-1">
-      <div class="home-content">
-        <h1>Log in</h1>
-        <!-- Start of login form section. -->
-        <div class="row">
-          <div class="col-12 col-md-6 col-lg-4">
+    <!-- Present the IKEA Hong Kong two-column login layout with account benefits and sign-in form. -->
+    <main class="shell flex-grow-1 auth-page">
+      <!-- Display breadcrumb navigation back to the homepage. -->
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb site-breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Log in</li>
+        </ol>
+      </nav>
+      <!-- End of breadcrumb navigation. -->
+
+      <!-- Arrange the IKEA brand welcome panel on the left and the login form on the right. -->
+      <div class="row g-4 g-lg-5 align-items-start mt-1">
+        <div class="col-12 col-lg-5">
+          <aside class="auth-aside" aria-labelledby="login-welcome-title">
+            <p class="auth-aside__eyebrow">IKEA Hong Kong Account</p>
+            <h1 id="login-welcome-title" class="auth-aside__title">
+              Log in to your IKEA account
+            </h1>
+            <p class="auth-aside__text">
+              Sign in to manage your profile, saved shopping lists, and store
+              pick-up or home delivery preferences across Hong Kong.
+            </p>
+            <a href="register.html" class="auth-aside__btn">
+              Create an IKEA account
+            </a>
+          </aside>
+        </div>
+
+        <div class="col-12 col-lg-6 offset-lg-1">
+          <div class="auth-form-wrap">
+            <h2 class="auth-form-title">Sign in</h2>
+            <p class="auth-form-subtitle">
+              Enter your registered email address and password below.
+            </p>
+
+            <!-- Start of login form section. -->
             <form action="#" method="post">
               <!-- Email input field -->
               <div class="mb-3">
@@ -709,7 +740,7 @@
               </div>
 
               <!-- Password input field -->
-              <div class="mb-3">
+              <div class="mb-4">
                 <label for="login-password" class="form-label">Password</label>
                 <input
                   type="password"
@@ -721,19 +752,22 @@
               </div>
 
               <!-- Submit button -->
-              <button type="submit" class="btn btn-dark w-100">Log in</button>
+              <button type="submit" class="btn-ikea-primary w-100">
+                Log in
+              </button>
             </form>
+            <!-- End of login form section. -->
 
             <!-- Links to registration and password recovery pages -->
-            <div class="mt-3 d-flex justify-content-between">
+            <div class="auth-links mt-4 d-flex flex-wrap justify-content-between gap-2">
               <a href="register.html">Create an account</a>
-              <a href="forgot-password.html">Forgot Password</a>
+              <a href="forgot-password.html">Forgot Password?</a>
             </div>
           </div>
         </div>
-        <!-- End of login form section. -->
       </div>
     </main>
+    <!-- End of login main content. -->
 
     <!-- Global Back-to-top bar: centered divider link on mobile/tablet, fixed left-gutter button on desktop. -->
     <div class="shell back-to-top-wrap">

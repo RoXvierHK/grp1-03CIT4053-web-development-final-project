@@ -691,54 +691,152 @@
     </header>
     <!-- End of shared site header. -->
 
-    <main class="shell flex-grow-1 my-5">
-      <div class="container">
-        <!-- Back to products link -->
-        <a
-          href="products.html"
-          class="text-decoration-none mb-4 d-inline-block"
-        >
-          &larr; Back to products
-        </a>
+    <!-- Present the SANELA product detail page following IKEA Hong Kong's two-column gallery and buy-box layout. -->
+    <main class="shell flex-grow-1 pdp-page">
+      <!-- Display breadcrumb navigation back to the homepage and product listing. -->
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb site-breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            SANELA cushion cover
+          </li>
+        </ol>
+      </nav>
+      <!-- End of breadcrumb navigation. -->
 
-        <div class="row">
-          <!-- Left side: Product Image -->
-          <div class="col-md-6 mb-4">
+      <!-- Arrange the product photograph and specifications on the left and the purchase summary on the right. -->
+      <div class="row g-4 g-lg-5 align-items-start">
+        <!-- Left column: borderless square product photograph, overview copy, article badge, and expandable specifications. -->
+        <div class="col-12 col-lg-7">
+          <div class="pdp-gallery">
             <img
               src="img/sanela.jpg"
               alt="SANELA cushion cover, light yellow, 50x50 cm"
-              class="img-fluid border rounded shadow-sm"
+              width="800"
+              height="800"
             />
           </div>
 
-          <!-- Right side: Product Information -->
-          <div class="col-md-6">
-            <h1 class="display-5 fw-bold">SANELA</h1>
-            <p class="text-muted fs-5">cushion cover, light yellow, 50x50 cm</p>
-            <h2 class="h2 text-danger mb-4">HK$49.9</h2>
+          <p class="pdp-intro">
+            Soft cotton velvet gives depth to the light yellow colour and feels
+            gentle against the skin. A concealed zipper makes the cover easy to
+            remove for machine washing.
+          </p>
 
-            <!-- Product Details List -->
+          <div class="pdp-article-meta">
+            <span class="pdp-article-label">Article number</span>
+            <span class="pdp-article-tag">504.735.31</span>
+          </div>
+
+          <!-- Group product specifications, materials, and dimensions into IKEA-style expandable rows. -->
+          <div class="pdp-accordion">
+            <details open>
+              <summary>Product details</summary>
+              <div class="pdp-accordion__body">
+                <p class="mb-2">
+                  Cotton velvet gives depth to the colour and makes the fabric
+                  soft to the touch.
+                </p>
+                <p class="mb-0">
+                  Hidden zipper keeps the cushion cover neat and easy to remove
+                  when washing. Fits inner cushions sized 50x50 cm (sold
+                  separately).
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Materials &amp; care</summary>
+              <div class="pdp-accordion__body">
+                <dl>
+                  <dt>Material</dt>
+                  <dd>100% cotton</dd>
+                  <dt>Care</dt>
+                  <dd>
+                    Machine wash, max 40°C, normal process. Do not bleach.
+                    Tumble drying, low temperature (max 60°C). Iron, max 150°C.
+                    Do not dryclean.
+                  </dd>
+                </dl>
+              </div>
+            </details>
+
+            <details>
+              <summary>Measurements</summary>
+              <div class="pdp-accordion__body">
+                <dl>
+                  <dt>Length</dt>
+                  <dd>50 cm</dd>
+                  <dt>Width</dt>
+                  <dd>50 cm</dd>
+                </dl>
+              </div>
+            </details>
+          </div>
+          <!-- End of expandable product specification rows. -->
+        </div>
+        <!-- End of left product media and details column. -->
+
+        <!-- Right column: sticky product title, IKEA superscript price, stock availability, and primary action buttons. -->
+        <div class="col-12 col-lg-5">
+          <div class="pdp-summary">
+            <h1 class="pdp-name">SANELA</h1>
+            <p class="pdp-facts">cushion cover, light yellow, 50x50 cm</p>
+            <p class="item-price pdp-price">
+              <span class="currency">$</span>49<span class="separator">.</span
+              ><span class="decimal">9</span>
+            </p>
+
+            <!-- Present online delivery and Hong Kong store pickup availability. -->
+            <div class="pdp-stock-card" aria-label="Availability">
+              <div class="pdp-stock-row">
+                <span class="pdp-stock-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="pdp-stock-title">Available for home delivery</p>
+                  <p class="pdp-stock-note">
+                    Free store pick-up on orders over $150 across Hong Kong
+                  </p>
+                </div>
+              </div>
+              <div class="pdp-stock-row">
+                <span class="pdp-stock-dot" aria-hidden="true"></span>
+                <div>
+                  <p class="pdp-stock-title">In stock at Hong Kong stores</p>
+                  <p class="pdp-stock-note">
+                    Causeway Bay · Kowloon Bay · Shatin · Tsuen Wan
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- End of availability card. -->
+
+            <!-- Provide IKEA primary add-to-bag button and wishlist shortcut. -->
+            <div class="pdp-cta-row">
+              <button type="button" class="btn-ikea-primary">
+                Add to shopping bag
+              </button>
+              <a
+                href="https://www.ikea.com.hk/en/shoppinglist"
+                class="pdp-wishlist-btn"
+                aria-label="Save SANELA cushion cover to wishlist"
+              >
+                <img src="img/header-wishlist.svg" width="22" height="22" alt="" />
+              </a>
+            </div>
+            <!-- End of primary action row. -->
+
             <div class="mt-4">
-              <h3 class="h5 mb-3">Product details</h3>
-              <ul class="list-unstyled">
-                <li class="mb-2"><strong>Material:</strong> 100% cotton</li>
-                <li class="mb-2">
-                  <strong>Care:</strong> Machine wash, max 40°C, normal process.
-                  Do not bleach. Tumble drying, low temperature (max 60°C).
-                  Iron, max 150°C. Do not dryclean.
-                </li>
-                <li class="mb-2">
-                  <strong>Dimensions:</strong> Length 50 cm, Width 50 cm
-                </li>
-                <li class="mb-2">
-                  <strong>Article number:</strong> 504.735.31
-                </li>
-              </ul>
+              <a href="products.html" class="text-dark fw-bold small">
+                &larr; Back to all products
+              </a>
             </div>
           </div>
         </div>
+        <!-- End of right purchase summary column. -->
       </div>
     </main>
+    <!-- End of SANELA product detail main content. -->
 
     <!-- Global Back-to-top bar: centered divider link on mobile/tablet, fixed left-gutter button on desktop. -->
     <div class="shell back-to-top-wrap">
