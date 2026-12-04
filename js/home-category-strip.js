@@ -10,19 +10,22 @@
   Date: 2026-12-03
 */
 
-/* Keep the homepage category strip and its custom IKEA-style black trackbar in sync in both directions. */
+/* Keep each homepage horizontal carousel and its custom IKEA-style black trackbar in sync in both directions. */
 (function () {
   "use strict";
 
-  // Pixels moved by one arrow key press (one 100px card plus the 16px gap).
-  var KEY_STEP = 116;
+  // Default pixels moved by one arrow key press when card pitch cannot be measured.
+  var DEFAULT_KEY_STEP = 150;
 
-  // Wire up one carousel wrapper that holds the strip and the custom trackbar.
+  // Wire up one carousel wrapper that holds a scrollable track, prev/next buttons and the custom trackbar.
   function initCarousel(carousel) {
-    var strip = carousel.querySelector(".home-category-strip");
+    var strip = carousel.querySelector(".home-category-strip, .home-card-track");
     var bar = carousel.querySelector(".home-category-scrollbar");
     var track = carousel.querySelector(".home-category-scrollbar-track");
     var thumb = carousel.querySelector(".home-category-scrollbar-thumb");
+    var prevBtn = carousel.querySelector(".home-category-arrow--prev");
+    var nextBtn = carousel.querySelector(".home-category-arrow--next");
+    var useProportionalThumb = carousel.classList.contains("home-card-carousel");
     if (!strip || !bar || !track || !thumb) {
       return;
     }
@@ -35,6 +38,30 @@
     var activePointerId = null;
     var dragStartX = 0;
     var dragStartOffset = 0;
+
+    // Measure the pixel pitch of one card (card width plus the current responsive gap).
+    function getCardStep() {
+      var cards = strip.children;
+      if (cards.length >= 2) {
+        var pitch = Math.round(
+          cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left
+        );
+        if (pitch > 0) {
+          return pitch;
+        }
+      }
+      return DEFAULT_KEY_STEP;
+    }
+
+    // Show prev/next circular buttons only when the strip overflows and can scroll in that direction.
+    function updateArrows() {
+      if (prevBtn) {
+        prevBtn.hidden = maxScroll <= 1 || strip.scrollLeft <= 1;
+      }
+      if (nextBtn) {
+        nextBtn.hidden = maxScroll <= 1 || maxScroll - strip.scrollLeft <= 1;
+      }
+    }
 
     // Keep a thumb offset inside the track.
     function clampOffset(offset) {
@@ -49,10 +76,11 @@
       track.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     }
 
-    // Place the thumb to match the strip's current scroll position.
+    // Place the thumb to match the strip's current scroll position and refresh arrow buttons.
     function syncThumbFromStrip() {
       if (maxScroll <= 0) {
         applyThumbOffset(0);
+        updateArrows();
         return;
       }
       var left = strip.scrollLeft;
@@ -62,14 +90,16 @@
         progress = 1;
       }
       applyThumbOffset(Math.max(0, Math.min(1, progress)) * maxThumbOffset);
+      updateArrows();
     }
 
     // Scroll the strip so it matches a given thumb offset.
     function scrollFromOffset(offset) {
       strip.scrollLeft = maxThumbOffset > 0 ? (offset / maxThumbOffset) * maxScroll : 0;
+      updateArrows();
     }
 
-    // Recalculate travel and thumb size; hide the trackbar when every card already fits.
+    // Recalculate travel and thumb size; hide the trackbar and arrows when every card already fits.
     function syncMetrics() {
       maxScroll = Math.max(0, Math.round(strip.scrollWidth - strip.clientWidth));
       if (maxScroll <= 1) {
@@ -77,15 +107,46 @@
         bar.hidden = true;
         maxThumbOffset = 0;
         applyThumbOffset(0);
+        updateArrows();
         return;
       }
       bar.hidden = false;
       var trackWidth = track.clientWidth || strip.clientWidth;
-      // Match IKEA HK's short .keen-progress thumb (14.5% of the track, at least 39px).
-      thumbWidth = Math.max(39, Math.round(trackWidth * 0.145));
+      // Use proportional thumb width for editorial card carousels and IKEA HK's 14.5% short thumb for the category strip.
+      var ratio = useProportionalThumb && strip.scrollWidth > 0
+        ? Math.min(0.85, strip.clientWidth / strip.scrollWidth)
+        : 0.145;
+      thumbWidth = Math.max(39, Math.round(trackWidth * ratio));
       maxThumbOffset = Math.max(0, trackWidth - thumbWidth);
       thumb.style.setProperty("--thumb-width", thumbWidth + "px");
       syncThumbFromStrip();
+    }
+
+    // Page the category strip smoothly when a circular prev/next button is clicked.
+    function stepByPage(direction) {
+      if (maxScroll <= 0) {
+        return;
+      }
+      var cardStep = getCardStep();
+      var cardsPerPage = Math.max(1, Math.floor((strip.clientWidth * 0.8) / cardStep));
+      var distance = cardsPerPage * cardStep;
+      var nextLeft = Math.max(0, Math.min(maxScroll, strip.scrollLeft + direction * distance));
+      if (typeof strip.scrollTo === "function") {
+        strip.scrollTo({ left: nextLeft, behavior: "smooth" });
+      } else {
+        strip.scrollLeft = nextLeft;
+        syncThumbFromStrip();
+      }
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        stepByPage(-1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        stepByPage(1);
+      });
     }
 
     // Start a drag: pressing the thumb keeps it still, pressing the empty track jumps the thumb there.
@@ -157,15 +218,16 @@
     // Arrow, Page, Home and End keys scroll the cards from the focused trackbar.
     track.addEventListener("keydown", function (event) {
       var target = null;
+      var cardStep = getCardStep();
       var page = Math.round(strip.clientWidth * 0.8);
       switch (event.key) {
         case "ArrowLeft":
         case "ArrowDown":
-          target = strip.scrollLeft - KEY_STEP;
+          target = strip.scrollLeft - cardStep;
           break;
         case "ArrowRight":
         case "ArrowUp":
-          target = strip.scrollLeft + KEY_STEP;
+          target = strip.scrollLeft + cardStep;
           break;
         case "PageUp":
           target = strip.scrollLeft - page;
@@ -202,9 +264,9 @@
     syncMetrics();
   }
 
-  // Initialise every carousel on the page.
+  // Initialise every category and editorial card carousel on the page.
   Array.prototype.forEach.call(
-    document.querySelectorAll(".home-category-carousel"),
+    document.querySelectorAll(".home-category-carousel, .home-card-carousel"),
     initCarousel
   );
 })();

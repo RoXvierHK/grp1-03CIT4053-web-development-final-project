@@ -21,14 +21,15 @@
   border-bottom: 1px solid #dfdfdf;
 }
 
-/* Keep links legible on both the dark service strip and the white toolbar. */
+/* Draw the bold, text-bottom EN/ZH pipe divider and tight -0.35px service-bar tracking like IKEA HK. */
 .site-header a { color: inherit; }
-.site-service { color: #fff; background: #111; }
+.site-service { color: #fff; background: #111; font-size: .75rem; letter-spacing: -.35px; }
 .site-service .shell { min-height: 3rem; }
 .site-service a { text-decoration: none; }
-.site-languages { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
-.site-languages span { font-weight: 700; text-decoration: underline; }
-.site-announcement { flex: 1; text-align: center; }
+.site-languages { display: block; padding-inline: 10px; white-space: nowrap; }
+.site-languages span[lang="en"] { font-weight: 700; }
+.site-languages span[lang="en"]::after { content: "|"; padding-left: 4px; vertical-align: text-bottom; }
+.site-announcement { flex: 1; text-align: center; line-height: 2.5rem; }
 .site-service a:hover { text-decoration: underline; }
 
 /* Line up the logo and controls within the same page gutters as the homepage. */
@@ -73,7 +74,10 @@
   border: 0;
   background: transparent;
   color: #111;
+  letter-spacing: normal;
 }
+/* Match IKEA HK's muted light-gray search placeholder color. */
+.site-search input::placeholder { color: #adb5bd; opacity: 1; }
 /* Use the same link treatment for the desktop categories and the drawer. */
 .site-categories a,
 .site-menu-links a {
@@ -82,33 +86,72 @@
   font-weight: 700;
   text-decoration: none;
 }
-.site-categories a { margin-right: .5rem; }
+.site-categories a { margin-right: .5rem; letter-spacing: .0144px; }
 .site-categories a:hover,
 .site-menu-links a:hover,
 .site-account:hover span { text-decoration: underline; }
 
-/* Allow the taller toolbar used on tablets. */
-@media (min-width: 768px) {
-  .site-toolbar { min-height: 85px; }
-}
+/* Keep the compact 56px toolbar through tablet widths (< 992px) to match IKEA HK's headerMain.css. */
 
-/* Show the search and account label alongside the logo on desktop. */
+/* Match IKEA HK's desktop search-pill internals, account tracking, and sub-pixel toolbar icon alignment. */
 @media (min-width: 992px) {
-  .site-toolbar { padding: .5rem 0; }
-  .site-logo { min-height: 85px; padding-inline: 10px; }
-  .site-search { order: 0; flex: 1; margin-inline: .5rem; }
-  .site-search form { min-height: 60px; }
-  .site-account { width: auto; padding-inline: .5rem; margin-left: 1rem; gap: .5rem; font-weight: 700; }
+  .site-toolbar { min-height: 96px; padding: 0 10px 0 0; }
+  .site-logo { min-height: 96px; padding-inline: 10px; }
+  .site-icon img { transform: translateY(-1px); }
+  .site-menu-button img { transform: translate(-.25px, -.5px); }
+  .site-search { order: 0; flex: 1; margin: 0 0 0 2rem; }
+  .site-search form { min-height: 60px; padding: 0 1rem 0 25px; }
+  .site-search .site-icon img { transform: translate(.25px, -1.5px); }
+  .site-search input { font-size: 1rem; padding-left: 9px; }
+  .site-account { width: auto; padding: 0 1rem 0 .5rem; margin: 0 0 0 2.5rem; gap: .5rem; font-weight: 700; }
+  .site-account img { transform: translate(.75px, -.5px); }
+  .site-account span { letter-spacing: -.35px; }
+  .site-account + .site-icon { margin-right: .5rem; }
+  .site-account + .site-icon + .site-icon img { transform: translate(.7px, -2.5px); }
 }
 
 /* Use the wide-screen logo and move the menu into the left page gutter. */
 @media (min-width: 1200px) {
   .site-logo img { width: 90px; }
   .site-menu-button { position: absolute; right: 100%; margin-right: .5rem; }
+  .site-header.has-pinned-menu .site-menu-button,
+  .site-header-bar.is-fixed .site-menu-button {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
-/* Homepage category labels stay black and unadorned on pointer hover. */
-.home-page .category-trigger {
+/* Match IKEA HK's wider left-gutter menu spacing on extra-wide desktop screens. */
+@media (min-width: 1793px) {
+  .site-menu-button { margin-right: 1rem; }
+}
+
+/* Sticky white toolbar revealed on upward scroll and hidden on downward scroll, matching IKEA HK. */
+.site-header-bar {
+  background: #fff;
+}
+.site-header-bar.is-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background: #fff;
+  border-bottom: 1px solid #dfdfdf;
+  transform: translateY(-100%);
+}
+.site-header-bar.is-fixed.can-animate {
+  transition: transform 0.25s ease;
+}
+.site-header-bar.is-fixed.is-revealed {
+  transform: translateY(0);
+}
+.site-header-bar.is-fixed .site-categories {
+  display: none !important;
+}
+
+/* Keep desktop category triggers and links visually identical across all 8 site pages. */
+.site-header .category-trigger {
   border: 0;
   padding: .5rem 10px;
   background: transparent;
@@ -116,12 +159,458 @@
   font: inherit;
   font-weight: 700;
   text-align: left;
+  cursor: pointer;
 }
-.home-page .site-categories .category-trigger { margin-right: .5rem; }
-.home-page .site-categories a:hover { text-decoration: none; }
+.site-header .site-categories .category-trigger,
+.site-header .site-categories a {
+  margin-right: .5rem;
+  letter-spacing: .0144px;
+}
+.site-header .site-categories a:hover,
+.site-header .site-categories .category-trigger:hover {
+  text-decoration: none;
+}
 
-/* Keep category destinations readable and visibly focused in the open drawer. */
-.home-page .category-list a,
-.home-page .site-menu-links li a { color: #111; font-weight: 400; text-decoration: none; }
-.home-page .category-list a:hover,
-.home-page .site-menu-links li a:hover { text-decoration: underline; }
+/* Pinned circular hamburger button aligned to the .shell left gutter across all desktop widths. */
+.site-floating-menu-btn {
+  position: fixed;
+  top: 1.75rem;
+  left: 3.1rem;
+  z-index: 1035;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  color: #111;
+  box-shadow: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: background-color 0.15s ease;
+}
+.site-floating-menu-btn img {
+  transform: translate(-.25px, -.5px);
+}
+.site-floating-menu-btn:hover {
+  background: #f5f5f5;
+}
+.site-floating-menu-btn:active {
+  background: #dfdfdf;
+}
+.site-floating-menu-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (min-width: 1200px) {
+  .site-floating-menu-btn {
+    display: inline-flex;
+  }
+}
+@media (min-width: 1793px) {
+  .site-floating-menu-btn {
+    left: calc(50% - 896px + 2.6rem);
+  }
+}
+
+/* Soft IKEA HK dim backdrop behind the navigation drawer. */
+.offcanvas-backdrop {
+  background-color: #111;
+}
+.offcanvas-backdrop.show {
+  opacity: 0.25;
+}
+
+/* IKEA HK left navigation sidebar drawer (480px base, expanding to 800px / 960px for 3rd-level categories). */
+.ikea-drawer {
+  --bs-offcanvas-width: 480px;
+  width: 480px;
+  max-width: 100vw;
+  border-right: 0;
+  background: #fff;
+  color: #111;
+  transition: transform 0.3s ease-in-out, width 0.25s ease;
+}
+@media (min-width: 992px) {
+  .ikea-drawer.has-subpanel {
+    width: 800px;
+    max-width: 96vw;
+  }
+}
+@media (min-width: 1441px) {
+  .ikea-drawer.has-subpanel {
+    width: 960px;
+    max-width: 96vw;
+  }
+}
+.ikea-drawer__header {
+  display: flex;
+  align-items: center;
+  min-height: 92px;
+  padding: 23.5px 24px 16px 20px;
+  gap: 20px;
+  flex-shrink: 0;
+}
+@media (min-width: 576px) {
+  .ikea-drawer__header {
+    padding: 23.5px 40px 16px 50px;
+    gap: 56px;
+  }
+}
+.ikea-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+.ikea-drawer__close:hover,
+.ikea-drawer__close:focus-visible {
+  background: #f5f5f5;
+}
+.ikea-drawer__logo {
+  display: inline-flex;
+  align-items: center;
+}
+.ikea-drawer__logo img {
+  display: block;
+  width: 90px;
+  height: auto;
+}
+
+/* Drawer scrollable body split into primary (480px) and optional 3rd-level (480px) columns. */
+.ikea-drawer__body {
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ikea-drawer__panel {
+  position: relative;
+  min-height: calc(100% - 1rem);
+  padding: 24px 24px 40px;
+}
+@media (min-width: 576px) {
+  .ikea-drawer__panel {
+    padding: 28px 40px 48px 136px;
+  }
+}
+.ikea-drawer__panel--products {
+  padding: 0;
+}
+.ikea-drawer__products-layout {
+  display: flex;
+  min-height: 100%;
+}
+.ikea-drawer__products-primary {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  padding: 24px 24px 40px;
+}
+@media (min-width: 576px) {
+  .ikea-drawer__products-primary {
+    width: 480px;
+    padding: 28px 40px 48px 136px;
+  }
+}
+@media (max-width: 991.98px) {
+  .ikea-drawer.has-subpanel .ikea-drawer__products-primary {
+    display: none;
+  }
+}
+
+/* Back arrow positioned cleanly in the left gutter aligned directly under the X close icon on desktop. */
+.ikea-drawer__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+.ikea-drawer__back:hover,
+.ikea-drawer__back:focus-visible {
+  background: #f5f5f5;
+}
+@media (min-width: 576px) {
+  .ikea-drawer__back {
+    position: absolute;
+    left: 52px;
+    top: 24px;
+    margin-bottom: 0;
+  }
+}
+
+/* Main panel typography matching live IKEA HK (36px Products/Rooms, 14px bold links, blue login pill). */
+.ikea-drawer__main-primary {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.ikea-drawer__main-trigger {
+  display: block;
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.ikea-drawer__main-trigger:hover,
+.ikea-drawer__main-trigger:focus-visible {
+  text-decoration: underline;
+}
+.ikea-drawer__main-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ikea-drawer__main-links a {
+  display: block;
+  padding: 12px;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.375;
+  text-decoration: none;
+}
+.ikea-drawer__main-links a:hover,
+.ikea-drawer__main-links a:focus-visible {
+  text-decoration: underline;
+}
+.ikea-drawer__main-links .ikea-drawer__notice-link {
+  margin-top: 8px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.ikea-drawer__utility {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+  padding-left: 12px;
+}
+.site-header .ikea-drawer__login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background: #0058a3;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.site-header .ikea-drawer__login-btn:hover,
+.site-header .ikea-drawer__login-btn:focus-visible {
+  background: #004f93;
+  color: #fff;
+}
+.ikea-drawer__lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 170px;
+  height: 40px;
+  padding: 0 24px;
+  border: 1px solid #dfdfdf;
+  border-radius: 9999px;
+  background: transparent;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ikea-drawer__lang-btn::after {
+  display: none;
+}
+.ikea-drawer__lang-btn:hover,
+.ikea-drawer__lang-btn:focus-visible {
+  border-color: #111;
+  color: #111;
+}
+
+/* Products & Rooms panel headings, featured campaign links, and product category rows. */
+.ikea-drawer__panel-title {
+  display: block;
+  margin: 0 0 18px;
+  padding: 0 12px 12px;
+  color: #111;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.375;
+  text-decoration: none;
+}
+.ikea-drawer__panel-title:hover,
+.ikea-drawer__panel-title:focus-visible {
+  text-decoration: underline;
+}
+.ikea-drawer__featured-list,
+.ikea-drawer__cat-list,
+.ikea-drawer__sub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ikea-drawer__featured-list {
+  margin-bottom: 24px;
+}
+.ikea-drawer__featured-list a {
+  display: block;
+  padding: 10px 12px;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.ikea-drawer__featured-list a:hover,
+.ikea-drawer__featured-list a:focus-visible {
+  text-decoration: underline;
+}
+.ikea-drawer__cat-list a,
+.ikea-drawer__cat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ikea-drawer__cat-list a:hover,
+.ikea-drawer__cat-btn:hover,
+.ikea-drawer__cat-btn:focus-visible {
+  text-decoration: underline;
+}
+.ikea-drawer__cat-chevron {
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+.ikea-drawer__cat-btn:hover .ikea-drawer__cat-chevron,
+.ikea-drawer__cat-btn.is-active .ikea-drawer__cat-chevron {
+  opacity: 1;
+}
+.ikea-drawer__cat-btn.is-active {
+  font-weight: 700;
+}
+
+/* Third-level product subcategory flyout column beside Products on desktop, full width on mobile. */
+.ikea-drawer__subpanel-wrap {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 24px 40px;
+}
+@media (min-width: 992px) {
+  .ikea-drawer__subpanel-wrap {
+    border-left: 1px solid #dfdfdf;
+    padding: 28px 40px 48px 36px;
+  }
+}
+.ikea-drawer:not(.has-subpanel) .ikea-drawer__subpanel-wrap {
+  display: none;
+}
+.ikea-drawer__sub-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (min-width: 992px) {
+  .ikea-drawer__sub-back {
+    display: none;
+  }
+}
+.ikea-drawer__sub-list a {
+  display: block;
+  padding: 10px 12px;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.ikea-drawer__sub-list a:hover,
+.ikea-drawer__sub-list a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Rooms 2-column thumbnail grid matching IKEA HK's 131.5x74 room cards. */
+.ikea-drawer__rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 0 0 12px;
+}
+@media (min-width: 576px) {
+  .ikea-drawer__rooms-grid {
+    grid-template-columns: repeat(2, 131.5px);
+  }
+}
+.ikea-drawer__room-card {
+  display: block;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.ikea-drawer__room-card:hover,
+.ikea-drawer__room-card:focus-visible {
+  text-decoration: underline;
+}
+.ikea-drawer__room-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 6px;
+  background: #f5f5f5;
+}

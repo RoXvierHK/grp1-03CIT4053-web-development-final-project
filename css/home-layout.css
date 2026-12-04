@@ -36,6 +36,13 @@
   font-weight: 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "fundament-icons-v2";
+  src: url("../fonts/fundament-icons-v2.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
 
 /* Match the outer content wrapper in IKEA HK's layout/style-fix.css. */
 * {
@@ -54,6 +61,7 @@ body {
     "Open Sans",
     system-ui,
     sans-serif;
+  letter-spacing: -0.025em;
   color: #484848;
   background: #fff;
 }
@@ -71,6 +79,12 @@ body {
 @media (min-width: 1200px) {
   .shell {
     padding-inline: 6.1rem;
+  }
+}
+@media (max-width: 991.98px) {
+  /* Keep Bootstrap row negative margins within the 10px mobile/tablet .shell gutter. */
+  .shell .row:not(.g-0):not(.catalogue-row) {
+    --bs-gutter-x: 1.25rem;
   }
 }
 
@@ -125,27 +139,47 @@ body {
   font-weight: 700;
   color: #111;
 }
+/* Give inner pages clean top and bottom breathing room below the header divider and above the footer. */
+body:not(.home-page) .home-content,
+body:not(.home-page) .catalogue {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
 @media (min-width: 768px) {
   .home-content {
     padding-bottom: 40px;
+  }
+  body:not(.home-page) .home-content,
+  body:not(.home-page) .catalogue {
+    padding-top: 2rem;
+    padding-bottom: 3.5rem;
   }
   .home-content h1 {
     font-size: 2.5rem;
   }
 }
 
-/* Reproduce the footer wrapper, column gutters and section typography. */
+/* Reproduce IKEA HK's footerMainLinks and footerMainLegal wrapper, column gutters, and typography. */
 .home-footer {
+  margin-top: auto;
   padding: 4rem 0 0;
   background: #f5f5f5;
+  text-underline-offset: 3px;
 }
-.footer-grid {
-  margin-bottom: 2.5rem;
+.footer-main-links {
+  padding-top: 0;
   padding-bottom: 1rem;
+}
+.footer-columns-row {
+  margin-bottom: 2.5rem;
 }
 .footer-group {
   min-width: 0;
+  padding: 0 10px;
+}
+.footer-group--collapsible {
   padding: 1rem 10px;
+  border-top: 1px solid #dfdfdf;
 }
 .footer-group h2 {
   margin: 0;
@@ -156,6 +190,27 @@ body {
     sans-serif;
   color: #111;
 }
+.footer-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.footer-collapse-chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.footer-collapse-btn[aria-expanded="true"] .footer-collapse-chevron {
+  transform: rotate(180deg);
+}
 .footer-links {
   margin: 0;
   padding: 1rem 0 0;
@@ -165,6 +220,9 @@ body {
   margin-bottom: 0.5rem;
   padding-bottom: 0.25rem;
 }
+.footer-links li:last-child {
+  margin-bottom: 0;
+}
 .footer-links a {
   color: #484848;
   text-underline-offset: 3px;
@@ -173,18 +231,25 @@ body {
   .home-footer {
     padding: 3rem 0 1rem;
   }
-  .footer-grid {
-    margin-bottom: 1rem;
-    padding-block: 1rem 1.5rem;
+  .footer-main-links {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
   }
-  /* The reference reserves its first four grid units for service descriptions. */
-
-  .footer-group {
+  .footer-columns-row {
+    margin-bottom: 1rem;
+  }
+  .footer-group,
+  .footer-group--collapsible {
     padding: 0 10px;
+    border-top: 0;
   }
   .footer-group h2 {
     padding: 0 0 0.5rem;
     font-size: 1rem;
+  }
+  .footer-links li:last-child {
+    margin-bottom: 0.5rem;
   }
 }
 
@@ -299,50 +364,125 @@ body {
   }
 }
 
-/* Homepage footer links and planning buttons follow IKEA HK footerMainLinks.css. */
-.home-page .footer-links a {
+/* Shared site footer links, service descriptions, and Learn more pill buttons across all pages. */
+.home-footer .footer-service-col h2 {
+  padding: 0 0 0.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.home-footer .footer-service-col p {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.571;
+  color: #484848;
+}
+@media (min-width: 768px) {
+  .home-footer .footer-service-col {
+    padding-right: 3rem;
+  }
+  .home-footer .footer-service-col h2 {
+    padding-bottom: 0;
+  }
+  .home-footer .footer-service-col p {
+    margin-bottom: 1.25rem;
+  }
+  .home-footer .btn-dark {
+    margin-bottom: 0.5rem;
+  }
+}
+@media (min-width: 992px) {
+  .home-footer .footer-service-col {
+    padding-right: 5.5rem;
+  }
+}
+.home-footer .footer-links a {
   text-decoration: none;
 }
-.home-page .footer-links a:hover,
-.home-page .footer-links a:focus-visible {
+.home-footer .footer-links a:hover,
+.home-footer .footer-links a:focus-visible {
   text-decoration: underline;
 }
-.home-page .home-footer .btn-dark {
+.home-footer .btn-dark {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   height: 40px;
   padding: 0 1.5rem;
   background: #111;
+  border-color: #111;
   font-size: 0.75rem;
   font-weight: 700;
+  line-height: 1;
+  letter-spacing: normal;
+  transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.4, 0, 0.4, 1);
 }
-.home-page .home-footer .btn-dark:hover,
-.home-page .home-footer .btn-dark:focus-visible {
+.home-footer .btn-dark:hover,
+.home-footer .btn-dark:focus-visible {
   background: #333;
+  border-color: #333;
+}
+.home-footer .btn-dark:active {
+  background: #111;
+  border-color: #111;
+  transform: scale(0.97);
 }
 
-/* The IKEA HK homepage category template uses 100px minimum slides and 80px thumbnails. */
+/* Match IKEA HK's homepage seam: move the divider inside the content shell above the category carousel. */
+.home-page .site-header {
+  border-bottom: 0;
+}
+.home-page .home-content {
+  padding-top: 0.75rem;
+}
+/* Match IKEA HK's .menu-category-carousel__content spacing and fixed 130px category cards across all widths. */
+.home-category-carousel {
+  min-height: 14.25rem;
+  border-top: 1px solid #dfdfdf;
+  padding-top: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.home-category-strip {
+  gap: 0;
+  padding: 0.5rem 0;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 992px) {
+  .home-category-strip {
+    padding: 0.5rem;
+  }
+}
 .home-category-strip a {
-  flex: 0 0 100px;
+  flex: 0 0 130px;
+  width: 130px;
+  max-width: 130px;
+  padding-inline: 0.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.75rem;
   text-align: center;
-  color: inherit;
+  font-size: 0.875rem;
+  line-height: 1.571;
+  color: #484848;
   text-decoration: none;
 }
 .home-category-strip img {
+  width: 80px;
+  height: 80px;
   object-fit: contain;
+}
+.home-category-strip a span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* Match IKEA HK's tight Latin tracking so labels wrap on the same lines. */
+  letter-spacing: -0.35px;
 }
 .home-category-strip a:hover span,
 .home-category-strip a:focus-visible span {
   text-decoration: underline;
-}
-
-/* Keep the category strip on one row with touch-friendly inertial scrolling. */
-.home-category-strip {
-  scroll-behavior: auto;
-  -webkit-overflow-scrolling: touch;
 }
 /* Hide the native scrollbar only after the script has taken over with the custom trackbar. */
 .home-category-carousel.has-custom-scrollbar .home-category-strip {
@@ -357,6 +497,70 @@ body {
   outline: 2px solid #111;
   outline-offset: -2px;
   border-radius: 4px;
+}
+
+/* Circular 40px prev/next buttons matching IKEA HK: >= 1200px for category strip, >= 768px for card carousels. */
+.home-category-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 10rem;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  box-shadow: 0 0 4px 2px rgba(255, 255, 255, 0.25);
+  transition: opacity 250ms ease-in-out, background-color 200ms ease;
+}
+.home-category-arrow[hidden] {
+  display: none;
+}
+.home-category-arrow--prev {
+  left: -0.625rem;
+}
+.home-category-arrow--next {
+  right: -0.625rem;
+}
+.home-category-carousel .home-category-arrow--prev {
+  left: -1.25rem;
+}
+.home-category-carousel .home-category-arrow--next {
+  right: -1.25rem;
+}
+.home-category-stage:hover .home-category-arrow,
+.home-category-stage:focus-within .home-category-arrow,
+.home-card-carousel:hover .home-category-arrow,
+.home-card-carousel:focus-within .home-category-arrow {
+  opacity: 1;
+}
+.home-category-arrow:hover {
+  background: #333;
+}
+.home-category-arrow:active {
+  background: #111;
+}
+.home-category-arrow:focus-visible {
+  opacity: 1;
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+@media (max-width: 767.98px) {
+  .home-category-arrow {
+    display: none !important;
+  }
+}
+@media (max-width: 1199.98px) {
+  .home-category-carousel .home-category-arrow {
+    display: none !important;
+  }
 }
 
 /* Compact IKEA HK trackbar wrapper below the labels and above the promotion images; toggled by [hidden] on overflow. */
@@ -423,4 +627,1363 @@ body {
 }
 .home-category-scrollbar.is-dragging .home-category-scrollbar-track {
   outline: none;
+}
+
+/* Match IKEA HK's 20px horizontal and vertical gutters on the homepage promotion grid. */
+.home-page .home-content > .row {
+  --bs-gutter-x: 1.25rem;
+  --bs-gutter-y: 1.25rem;
+}
+.home-page .home-content > .row > div.d-flex.flex-column {
+  gap: 1.25rem !important;
+}
+
+/* Circular product hotspot wrapper, dot trigger, and floating IKEA product popover card. */
+.home-hotspot-wrap {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+.home-hotspot-wrap:hover,
+.home-hotspot-wrap:focus-within,
+.home-hotspot-wrap.is-open {
+  z-index: 30;
+}
+.home-hotspot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.28);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.home-hotspot::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 150ms ease;
+}
+.home-hotspot-wrap:hover .home-hotspot,
+.home-hotspot-wrap.is-open .home-hotspot,
+.home-hotspot:hover {
+  background: rgba(17, 17, 17, 0.48);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+.home-hotspot-wrap:hover .home-hotspot::after,
+.home-hotspot-wrap.is-open .home-hotspot::after,
+.home-hotspot:hover::after {
+  transform: scale(0.8);
+}
+.home-hotspot:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+/* Floating product card matching IKEA HK's polygon tooltip-content (thumbnail, info, price, chevron). */
+.home-hotspot-card {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: none;
+  align-items: center;
+  gap: 0.625rem;
+  width: 268px;
+  max-width: min(268px, 78vw);
+  padding: 0.75rem 0.625rem 0.75rem 0.75rem;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+.home-hotspot-wrap.pos-right .home-hotspot-card {
+  left: auto;
+  right: 0;
+}
+.home-hotspot-wrap.pos-above .home-hotspot-card {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.home-hotspot-wrap:hover .home-hotspot-card,
+.home-hotspot-wrap:focus-within .home-hotspot-card,
+.home-hotspot-wrap.is-open .home-hotspot-card {
+  display: flex;
+}
+/* Match IKEA HK's #polygonTooltipMobile bottom sheet below 992px so popovers stay inside narrow viewports. */
+@media (max-width: 991.98px) {
+  .home-hotspot-wrap:hover .home-hotspot-card,
+  .home-hotspot-wrap:focus-within .home-hotspot-card {
+    display: none;
+  }
+  .home-hotspot-wrap.is-open .home-hotspot-card {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 1045;
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem 1.25rem;
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.35);
+  }
+}
+.home-hotspot-card:hover {
+  color: #111;
+}
+.home-hotspot-card__thumb {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  object-fit: contain;
+  display: block;
+}
+.home-hotspot-card__info {
+  flex: 1;
+  min-width: 0;
+}
+.home-hotspot-card__badge {
+  display: inline-block;
+  margin-bottom: 0.125rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.home-hotspot-card__badge--nlp {
+  color: #cc0008;
+}
+.home-hotspot-card__badge--new {
+  color: #ca5008;
+}
+.home-hotspot-card__badge--yuu {
+  color: #0058a3;
+}
+.home-hotspot-card__name {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #111;
+}
+.home-hotspot-card:hover .home-hotspot-card__name {
+  text-decoration: underline;
+}
+.home-hotspot-card__facts {
+  display: block;
+  margin: 0.125rem 0 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #484848;
+}
+.home-hotspot-card__price {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #111;
+}
+.home-hotspot-card__prev {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  color: #484848;
+}
+.home-hotspot-card__chevron {
+  flex: 0 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+}
+
+/* Fixed bottom-right yellow chat shortcut matching IKEA HK's floating-icon button, kept under offcanvas menus. */
+.home-chat-button {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 0 solid #111;
+  border-radius: 50%;
+  background: #ffdb00;
+  color: #111;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, border-width 0.2s linear;
+}
+.home-chat-button:hover {
+  background: #f2cf00;
+}
+.home-chat-button:active {
+  border-width: 4px;
+}
+.home-chat-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* Editorial card-carousel sections matching IKEA HK's homepage.css spacing, divider margins, and heading sizes. */
+.home-card-section {
+  margin-top: 1.25rem;
+  margin-bottom: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #dfdfdf;
+}
+.home-card-section__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.1008px;
+  color: #111;
+}
+@media (min-width: 768px) {
+  .home-card-section {
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+    padding-top: 2rem;
+  }
+  .home-card-section__title {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* Horizontal flex track matching IKEA HK Swiper's 24px spaceBetween across all breakpoints. */
+.home-card-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.home-card-carousel.has-custom-scrollbar .home-card-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.home-card-carousel.has-custom-scrollbar .home-card-track::-webkit-scrollbar {
+  display: none;
+}
+.home-card-carousel .home-category-scrollbar {
+  margin-top: 0.625rem;
+}
+
+/* COMPACT editorial cards (Planning tools & Latest activities): live Swiper slidesPerView 1.2 / 2.2 / 3.2. */
+.home-feature-card {
+  flex: 0 0 calc((100% - 4.8px) / 1.2);
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg, #f5f5f5);
+  color: var(--card-fg, #111);
+  text-decoration: none;
+}
+@media (min-width: 700px) {
+  .home-feature-card {
+    flex: 0 0 calc((100% - 28.8px) / 2.2);
+  }
+}
+@media (min-width: 900px) {
+  .home-feature-card {
+    flex: 0 0 calc((100% - 52.8px) / 3.2);
+  }
+}
+.home-feature-card:hover {
+  color: var(--card-fg, #111);
+}
+.home-feature-card:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+.home-feature-card__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+.home-feature-card__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 6rem;
+}
+.home-feature-card__eyebrow {
+  margin: 0 0 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--card-fg, #111);
+}
+.home-feature-card__title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.1008px;
+  color: var(--card-fg, #111);
+}
+.home-feature-card:hover .home-feature-card__title,
+.home-feature-card:focus-visible .home-feature-card__title {
+  text-decoration: underline;
+}
+.home-feature-card__desc {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.571;
+  letter-spacing: -0.35px;
+  color: var(--card-fg, #111);
+}
+.home-feature-card__cta {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cta-bg, #111);
+  color: var(--cta-fg, #fff);
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.home-feature-card:hover .home-feature-card__cta {
+  opacity: 0.88;
+}
+
+/* Shared section header row and IKEA pill CTA buttons for middle homepage sections. */
+.home-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.home-pill-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 40px;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.home-pill-link--dark {
+  background: #111;
+  color: #fff;
+}
+.home-pill-link--dark:hover,
+.home-pill-link--dark:focus-visible {
+  background: #333;
+  color: #fff;
+}
+.home-pill-link--outline {
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+}
+.home-pill-link--outline:hover,
+.home-pill-link--outline:focus-visible {
+  border-width: 2px;
+  padding: 0 calc(1.25rem - 1px);
+  color: #111;
+}
+
+/* Trending on Social 3:4 portrait cards matching IKEA HK BUTTON OVERLAY breakpoints (1.4 / 3.2 / 4.4 / 6.4). */
+.home-social-card {
+  position: relative;
+  flex: 0 0 calc((100% - 9.6px) / 1.4);
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f5f5f5;
+  text-decoration: none;
+}
+@media (min-width: 576px) {
+  .home-social-card {
+    flex: 0 0 calc((100% - 52.8px) / 3.2);
+  }
+}
+@media (min-width: 992px) {
+  .home-social-card {
+    flex: 0 0 calc((100% - 81.6px) / 4.4);
+    max-height: 550px;
+  }
+}
+@media (min-width: 1400px) {
+  .home-social-card {
+    flex: 0 0 calc((100% - 129.6px) / 6.4);
+  }
+}
+.home-social-card__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-social-card__pill {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-height: 40px;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.375rem 1.25rem;
+  border-radius: 10rem;
+  background: #fff;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 150ms ease;
+}
+.home-social-card:hover .home-social-card__pill,
+.home-social-card:focus-visible .home-social-card__pill {
+  background: #dfdfdf;
+}
+.home-social-card:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+
+/* More tips vertical dark-overlay story cards using the 1.4 / 3.2 / 4.4 / 6.4 overlay breakpoints and 2:3 ratio. */
+.home-tip-card {
+  position: relative;
+  flex: 0 0 calc((100% - 9.6px) / 1.4);
+  aspect-ratio: 2 / 3;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
+@media (min-width: 576px) {
+  .home-tip-card {
+    flex: 0 0 calc((100% - 52.8px) / 3.2);
+  }
+}
+@media (min-width: 992px) {
+  .home-tip-card {
+    flex: 0 0 calc((100% - 81.6px) / 4.4);
+  }
+}
+@media (min-width: 1400px) {
+  .home-tip-card {
+    flex: 0 0 calc((100% - 129.6px) / 6.4);
+  }
+}
+.home-tip-card__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+.home-tip-card:hover .home-tip-card__media {
+  transform: scale(1.03);
+}
+.home-tip-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    rgba(0, 0, 0, 0) 72%
+  );
+  pointer-events: none;
+}
+.home-tip-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.home-tip-card:hover .home-tip-card__play {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.home-tip-card__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 1.25rem;
+}
+.home-tip-card__eyebrow {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.92);
+}
+.home-tip-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+}
+.home-tip-card:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+/* Best deal in IKEA & Under $200 picks tab strip and IKEA product cards with warmth badges. */
+.home-section-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #dfdfdf;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.home-section-tabs::-webkit-scrollbar {
+  display: none;
+}
+.home-section-tab {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #767676;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-section-tab:hover {
+  color: #484848;
+}
+.home-section-tab.is-active {
+  color: #111;
+}
+.home-section-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.1875rem;
+  border-radius: 0.09375rem;
+  background: #0058a3;
+}
+/* Product carousel track bleeds 1.25rem to viewport edges below 600px, matching IKEA HK carousel.min.css. */
+.home-product-track {
+  gap: 1.25rem;
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  scroll-padding-inline: 1.25rem;
+}
+.home-product-card {
+  flex: 0 0 calc((100% - 1.5 * 1.25rem) / 2.5);
+  display: flex;
+  flex-direction: column;
+  color: #111;
+  text-decoration: none;
+}
+@media (min-width: 600px) {
+  .home-product-track {
+    gap: 2rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+  .home-product-card {
+    flex: 0 0 calc((100% - 2.4 * 2rem) / 3.4);
+  }
+}
+@media (min-width: 1200px) {
+  .home-product-card {
+    flex: 0 0 calc((100% - 3.5 * 2rem) / 4.5);
+  }
+}
+.home-product-card:hover {
+  color: #111;
+}
+.home-product-card:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+.home-product-card__media-wrap {
+  position: relative;
+  margin-bottom: 0.875rem;
+  padding-top: 0.5rem;
+}
+.home-product-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.home-product-badge--warm {
+  background: #f5a623;
+  color: #111;
+}
+.home-product-badge--extra {
+  background: #cc0008;
+  color: #fff;
+}
+.home-product-card__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+.home-product-card__tag {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.home-product-card__tag--nlp {
+  color: #cc0008;
+}
+.home-product-card__tag--new {
+  color: #ca5008;
+}
+.home-product-card__name {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #111;
+}
+.home-product-card:hover .home-product-card__name {
+  text-decoration: underline;
+}
+.home-product-card__facts {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #484848;
+}
+.home-product-card__price {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #111;
+}
+.home-product-card__prev-price {
+  margin: 0.375rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #484848;
+}
+
+/* Remove extra top heading spacing on the image-only inspiration masonry grid. */
+.home-inspiration-section {
+  padding-top: 3.5rem;
+}
+
+/* Homepage bottom IKEA editorial intro block above the shared footer. */
+.home-seo-section {
+  margin-top: 4rem;
+  margin-bottom: 17px;
+  padding-top: 3.5rem;
+  border-top: 1px solid #dfdfdf;
+}
+.home-seo-box {
+  background: #f5f5f5;
+  padding: 2.5rem 1.25rem;
+}
+.home-seo-box__title {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.0042em;
+  color: #111;
+}
+@media (max-width: 767.98px) {
+  .home-seo-box__title {
+    font-size: 1.125rem;
+    letter-spacing: 0;
+  }
+}
+.home-seo-box p {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  line-height: 1.571;
+  color: #484848;
+}
+.home-seo-box p:last-child {
+  margin-bottom: 0;
+}
+.home-seo-box a {
+  color: inherit;
+  text-decoration: underline;
+}
+.home-seo-box a:hover,
+.home-seo-box a:focus-visible {
+  color: #111;
+}
+
+/* Complete IKEA HK footer social icons, payment badges, language dropdown, and bottom legal bar. */
+.footer-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-inline: 0;
+}
+.footer-meta-left {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding-inline: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.footer-social-list {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 0;
+}
+@media (min-width: 768px) {
+  .footer-meta-left {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+  .footer-social-list {
+    margin: 8px 8px 8px 0;
+    padding-bottom: 4px;
+  }
+}
+@media (min-width: 992px) {
+  .footer-meta-left {
+    flex: 0 0 83.333333%;
+    max-width: 83.333333%;
+  }
+}
+@media (min-width: 1200px) {
+  .footer-social-list {
+    padding-bottom: 0;
+  }
+}
+.footer-social-btn {
+  display: inline-flex;
+  margin: 0 1.25rem 0 0;
+  text-decoration: none;
+  transition: 0.1s all ease-in-out;
+}
+.footer-social-btn > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  border: 1px solid #dfdfdf;
+  border-radius: 10rem;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+.footer-social-btn:hover > span {
+  border-color: #111;
+  color: #111;
+}
+.footer-social-btn:active > span,
+.footer-social-btn:focus-visible > span {
+  background-color: #ccc;
+  border-color: #111;
+  box-shadow: 0 0 0 1px #111;
+}
+.footer-social-btn > span::after {
+  font-family: "fundament-icons-v2" !important;
+  font-style: normal;
+  font-weight: normal;
+  color: #111;
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: 0;
+  line-height: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.footer-social-btn--facebook > span::after {
+  content: "\ea39";
+  font-size: 1.7rem;
+}
+.footer-social-btn--instagram > span::after {
+  content: "\ea3c";
+  font-size: 1.5rem;
+}
+.footer-social-btn--youtube > span::after {
+  content: "\ea6e";
+  font-size: 1.5rem;
+}
+.footer-social-btn--whatsapp > span {
+  padding-bottom: 2.6px;
+  line-height: 32px;
+}
+.footer-social-btn--whatsapp > span::after {
+  content: none;
+}
+@media (max-width: 767.98px) {
+  .footer-social-btn > span {
+    width: 32px;
+    height: 32px;
+  }
+}
+.footer-payment-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+.footer-payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 40px;
+  margin: 0 16px 8px 0;
+  padding: 4px;
+  border: 1px solid #dfdfdf;
+  border-radius: 4px;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+@media (max-width: 767.98px) {
+  .footer-payment-badge {
+    margin-bottom: 1rem;
+  }
+}
+.footer-payment-badge:hover,
+.footer-payment-badge:focus-visible {
+  border-color: #929292;
+}
+.footer-payment-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.footer-gift-icon {
+  display: flex;
+  margin: auto auto 2px;
+  line-height: 1;
+  font-size: 1.75rem;
+  color: #111;
+  font-style: normal;
+}
+.footer-gift-icon::before {
+  content: "\e99a";
+  font-family: "fundament-icons-v2" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+.footer-lang-wrap {
+  flex: 0 0 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 4px;
+  padding: 0 10px 1rem;
+}
+@media (min-width: 576px) {
+  .footer-lang-wrap {
+    padding: 1rem 10px 0;
+  }
+}
+@media (min-width: 768px) {
+  .footer-lang-wrap {
+    flex: 0 0 25%;
+    max-width: 25%;
+    justify-content: flex-end;
+    margin-top: 8px;
+    padding: 0 10px;
+  }
+}
+@media (min-width: 992px) {
+  .footer-lang-wrap {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+    padding-left: 1.5rem;
+  }
+}
+.footer-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid #111;
+  border-radius: 9999px;
+  background: transparent;
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+.footer-lang-btn:hover,
+.footer-lang-btn:focus-visible {
+  background: transparent;
+  border-color: #111;
+  box-shadow: 0 0 0 1px #111;
+  color: #111;
+}
+.footer-lang-btn:active,
+.footer-lang-btn.show {
+  background: #ccc;
+  border-color: #111;
+  box-shadow: 0 0 0 1px #111;
+  color: #111;
+}
+.footer-lang-btn::after {
+  content: "\e94b";
+  display: inline-block;
+  margin: 0 0 0 0.5rem;
+  border: 0;
+  vertical-align: middle;
+  font-family: "fundament-icons-v2" !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 0;
+  padding-left: 0;
+  color: inherit;
+  transition: transform 0.3s ease-in;
+}
+.footer-lang-btn.show::after {
+  transform: rotate(180deg);
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 1rem 10px 1.5rem;
+  border-top: 0;
+  font-size: 0.75rem;
+  line-height: 1.571;
+  letter-spacing: 0;
+  color: #484848;
+}
+.footer-legal__copy {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.571;
+  color: #484848;
+}
+.footer-legal__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-legal__links a {
+  display: inline-block;
+  padding: 0.5rem 1rem 0.5rem 0;
+  color: #484848;
+  text-decoration: none;
+}
+.footer-legal__links a:hover,
+.footer-legal__links a:focus-visible {
+  color: #111;
+  text-decoration: underline;
+}
+@media (min-width: 768px) {
+  .footer-legal {
+    margin-inline: 10px;
+    padding: 1.5rem 0 0.5rem;
+    border-top: 1px solid #dfdfdf;
+  }
+  .footer-legal__copy {
+    width: auto;
+    padding: 0.5rem 1.5rem 0.5rem 0;
+  }
+  .footer-legal__links a {
+    padding: 0.25rem 1rem 0.25rem 0;
+  }
+  .footer-legal__links li:last-child a {
+    padding-right: 0;
+  }
+}
+@media (min-width: 992px) {
+  .footer-legal {
+    justify-content: space-between;
+  }
+  .footer-legal__links {
+    margin-left: auto;
+  }
+  .footer-legal__links a {
+    padding: 0.5rem;
+  }
+  .footer-legal__links li:last-child a {
+    padding-right: 0;
+  }
+}
+
+/* Global Back-to-top bar: centered divider link on mobile/tablet (< 992px), fixed left-gutter circular-to-pill button on desktop (>= 992px). */
+.back-to-top-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dfdfdf;
+}
+.site-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-back-to-top:hover,
+.site-back-to-top:focus-visible {
+  color: #111;
+  text-decoration: underline;
+}
+.site-back-to-top__icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.site-back-to-top__label {
+  display: inline-block;
+}
+@media (min-width: 992px) {
+  .back-to-top-wrap {
+    display: block;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+  .site-back-to-top {
+    position: fixed;
+    left: 3rem;
+    bottom: 3rem;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 0 0 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 10rem;
+    background: #f5f5f5;
+    color: #111;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: inherit;
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.4, 1);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .site-back-to-top.is-visible {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .site-back-to-top__icon {
+    display: block;
+    position: absolute;
+    left: 9px;
+    width: 20px;
+    margin-top: -3px;
+    transition: all 0.2s;
+  }
+  .site-back-to-top__icon::before {
+    content: "\e952";
+    font-family: "fundament-icons-v2" !important;
+    font-size: 1.3rem;
+    font-weight: normal;
+    color: inherit;
+    display: inline-block;
+    vertical-align: middle;
+    padding-right: 0.5rem;
+    line-height: 0;
+  }
+  .site-back-to-top__label {
+    display: block;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .site-back-to-top:hover,
+  .site-back-to-top:focus-visible {
+    transition: all 0.2s;
+    padding-left: 40px;
+    padding-right: 1.5rem;
+    background: #dfdfdf;
+    color: #111;
+    text-decoration: none;
+  }
+  .site-back-to-top:hover .site-back-to-top__icon,
+  .site-back-to-top:focus-visible .site-back-to-top__icon {
+    margin-left: 5px;
+  }
+  .site-back-to-top:hover .site-back-to-top__label,
+  .site-back-to-top:focus-visible .site-back-to-top__label {
+    max-width: 12.5rem;
+  }
+  .site-back-to-top.is-dark {
+    background: #111;
+    color: #fff;
+  }
+  .site-back-to-top.is-dark:hover,
+  .site-back-to-top.is-dark:focus-visible {
+    background: #333;
+    color: #fff;
+  }
+  .site-back-to-top:active {
+    transform: scale(0.97);
+  }
+  .site-back-to-top:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 2px;
+  }
+}
+@media (min-width: 1732px) {
+  .site-back-to-top {
+    left: calc(50% - 866px + 2rem);
+  }
+}
+
+/* Portrait photo cards with bottom white pill or circular chevron button (Sustainability & All services). */
+.home-card-section--compact-group {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+.home-overlay-card {
+  position: relative;
+  flex: 0 0 calc((100% - 9.6px) / 1.4);
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f5f5f5;
+  text-decoration: none;
+  color: #111;
+}
+@media (min-width: 576px) {
+  .home-overlay-card {
+    flex: 0 0 calc((100% - 52.8px) / 3.2);
+  }
+}
+@media (min-width: 992px) {
+  .home-overlay-card {
+    flex: 0 0 calc((100% - 81.6px) / 4.4);
+    max-height: 550px;
+  }
+}
+@media (min-width: 1400px) {
+  .home-overlay-card {
+    flex: 0 0 calc((100% - 129.6px) / 6.4);
+    max-height: 550px;
+  }
+}
+.home-overlay-card__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-overlay-card__pill {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-height: 40px;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.375rem 1.25rem;
+  border-radius: 10rem;
+  background: #fff;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  transition: background-color 150ms ease;
+}
+.home-overlay-card__pill--icon {
+  left: 13%;
+  transform: none;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.home-overlay-card:hover .home-overlay-card__pill,
+.home-overlay-card:focus-visible .home-overlay-card__pill {
+  background: #dfdfdf;
+}
+.home-overlay-card:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+
+/* Light-grey text-only info & policy cards matching IKEA .skapa-card--only-text (1.2 / 2.2 / 3.2). */
+.home-policy-card {
+  position: relative;
+  flex: 0 0 calc((100% - 4.8px) / 1.2);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 5rem;
+  background: #f5f5f5;
+  color: #111;
+  text-decoration: none;
+}
+@media (min-width: 700px) {
+  .home-policy-card {
+    flex: 0 0 calc((100% - 28.8px) / 2.2);
+  }
+}
+@media (min-width: 768px) {
+  .home-policy-card {
+    padding: 2rem 2.5rem 5.5rem;
+  }
+}
+@media (min-width: 900px) {
+  .home-policy-card {
+    flex: 0 0 calc((100% - 52.8px) / 3.2);
+  }
+}
+.home-policy-card:hover {
+  color: #111;
+}
+.home-policy-card:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
+.home-policy-card__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.375;
+  color: #111;
+}
+.home-policy-card__title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #111;
+}
+@media (min-width: 768px) {
+  .home-policy-card__title {
+    font-size: 1.5rem;
+  }
+}
+.home-policy-card:hover .home-policy-card__title,
+.home-policy-card:focus-visible .home-policy-card__title {
+  text-decoration: underline;
+}
+.home-policy-card__cta {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10rem;
+  background: #fff;
+  color: #111;
+}
+@media (min-width: 768px) {
+  .home-policy-card__cta {
+    left: 2.5rem;
+    bottom: 2rem;
+  }
 }
