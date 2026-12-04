@@ -91,10 +91,7 @@
 .site-menu-links a:hover,
 .site-account:hover span { text-decoration: underline; }
 
-/* Allow the taller toolbar used on tablets. */
-@media (min-width: 768px) {
-  .site-toolbar { min-height: 85px; }
-}
+/* Keep the compact 56px toolbar through tablet widths (< 992px) to match IKEA HK's headerMain.css. */
 
 /* Match IKEA HK's desktop search-pill internals, account tracking, and sub-pixel toolbar icon alignment. */
 @media (min-width: 992px) {
