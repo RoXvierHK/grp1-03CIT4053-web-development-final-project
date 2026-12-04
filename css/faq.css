@@ -10,14 +10,10 @@
   Date: 2026-12-01
 */
 
-/* Keep the FAQ content aligned when a vertical scrollbar is present. */
-html {
-  scrollbar-gutter: stable;
-}
-
+/* Align FAQ headings and sections with the shared 20px content edge across all widths. */
 .faq-page > h1,
 .faq-page > section {
-  margin-inline: 20px;
+  margin-inline: 10px;
 }
 
 .faq-page > h1 {
