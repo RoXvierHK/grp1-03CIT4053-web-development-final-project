@@ -689,8 +689,17 @@
     </header>
     <!-- End of shared site header. -->
 
+    <!-- Present the product listing grid with breadcrumb navigation and IKEA price formatting. -->
     <main class="shell flex-grow-1">
-      <div class="catalogue">
+      <div class="catalogue catalogue--with-breadcrumb">
+        <!-- Display breadcrumb navigation back to the homepage. -->
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb site-breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Products</li>
+          </ol>
+        </nav>
+        <!-- End of breadcrumb navigation. -->
         <h1 class="catalogue-title">Products</h1>
         <!-- Follow the reference category grid across phone, tablet and desktop widths. -->
         <div class="row g-0 catalogue-row">
@@ -760,6 +769,7 @@
         <!-- End of the product listing. -->
       </div>
     </main>
+    <!-- End of product catalogue main content. -->
 
     <!-- Global Back-to-top bar: centered divider link on mobile/tablet, fixed left-gutter button on desktop. -->
     <div class="shell back-to-top-wrap">

@@ -689,13 +689,51 @@
     </header>
     <!-- End of shared site header. -->
 
-    <main class="shell flex-grow-1">
-      <div class="home-content">
-        <h1>Create an account</h1>
+    <!-- Present the IKEA Hong Kong two-column registration layout with membership highlights and sign-up form. -->
+    <main class="shell flex-grow-1 auth-page">
+      <!-- Display breadcrumb navigation back to the homepage and login page. -->
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb site-breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="login.html">Log in</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Create an account
+          </li>
+        </ol>
+      </nav>
+      <!-- End of breadcrumb navigation. -->
 
-        <!-- Start of registration form section. -->
-        <div class="row">
-          <div class="col-12 col-md-6 col-lg-4">
+      <!-- Arrange the IKEA account benefits panel on the left and the registration form on the right. -->
+      <div class="row g-4 g-lg-5 align-items-start mt-1">
+        <div class="col-12 col-lg-5">
+          <aside class="auth-aside" aria-labelledby="register-welcome-title">
+            <p class="auth-aside__eyebrow">Join IKEA Hong Kong</p>
+            <h1 id="register-welcome-title" class="auth-aside__title">
+              Create an IKEA account
+            </h1>
+            <p class="auth-aside__text">
+              Register for free with your Gmail address to enjoy convenient
+              online shopping and account recovery:
+            </p>
+            <ul class="auth-aside__list">
+              <li>Save favourite furniture and home accessories</li>
+              <li>Plan rooms and keep track of store pick-up items</li>
+              <li>Receive verification codes directly via Gmail</li>
+            </ul>
+            <a href="login.html" class="auth-aside__btn">
+              Already have an account? Log in
+            </a>
+          </aside>
+        </div>
+
+        <div class="col-12 col-lg-6 offset-lg-1">
+          <div class="auth-form-wrap">
+            <h2 class="auth-form-title">Account details</h2>
+            <p class="auth-form-subtitle">
+              All fields are required to set up your new IKEA profile.
+            </p>
+
+            <!-- Start of registration form section. -->
             <form action="#" method="post">
               <!-- Username input field -->
               <div class="mb-3">
@@ -754,7 +792,7 @@
               </div>
 
               <!-- Confirm password input field -->
-              <div class="mb-3">
+              <div class="mb-4">
                 <label for="register-confirm-password" class="form-label"
                   >Confirm Password</label
                 >
@@ -769,20 +807,21 @@
               </div>
 
               <!-- Submit button -->
-              <button type="submit" class="btn btn-dark w-100">
+              <button type="submit" class="btn-ikea-primary w-100">
                 Create Account
               </button>
             </form>
+            <!-- End of registration form section. -->
 
             <!-- Link back to the login page -->
-            <div class="mt-3">
+            <div class="auth-links mt-4">
               <a href="login.html">Already have an account? Log in</a>
             </div>
           </div>
         </div>
-        <!-- End of registration form section. -->
       </div>
     </main>
+    <!-- End of registration main content. -->
 
     <!-- Global Back-to-top bar: centered divider link on mobile/tablet, fixed left-gutter button on desktop. -->
     <div class="shell back-to-top-wrap">
