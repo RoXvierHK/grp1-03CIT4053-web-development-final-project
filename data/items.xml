@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Product catalogue data shared by index.php, products.php and product-detail.php. -->
+<items>
+  <item id="sanela">
+    <name>SANELA</name>
+    <summary>cushion cover, light yellow, 50x50 cm</summary>
+    <price>49.90</price>
+    <image>img/sanela.jpg</image>
+    <description>Soft cotton velvet gives depth to the light yellow colour and feels gentle against the skin. A concealed zipper makes the cover easy to remove for machine washing.
+
+Cotton velvet gives depth to the colour and makes the fabric soft to the touch.
+
+Hidden zipper keeps the cushion cover neat and easy to remove when washing. Fits inner cushions sized 50x50 cm (sold separately).</description>
+    <availability>Available for home delivery
+Free store pick-up on orders over $150 across Hong Kong
+In stock at Hong Kong stores: Causeway Bay · Kowloon Bay · Shatin · Tsuen Wan</availability>
+    <articleNumber>504.735.31</articleNumber>
+    <material>100% cotton</material>
+    <care>Machine wash, max 40°C, normal process. Do not bleach. Tumble drying, low temperature (max 60°C). Iron, max 150°C. Do not dryclean.</care>
+    <measurements>Length: 50 cm; Width: 50 cm</measurements>
+  </item>
+  <item id="markus">
+    <name>MARKUS</name>
+    <summary>office chair, Vissle dark grey</summary>
+    <price>1290.00</price>
+    <image>img/chair.jpg</image>
+  </item>
+  <item id="lack">
+    <name>LACK</name>
+    <summary>coffee table, white, 90x55 cm</summary>
+    <price>199.90</price>
+    <image>img/table.jpg</image>
+    <measurements>Length: 90 cm; Width: 55 cm</measurements>
+  </item>
+</items>
