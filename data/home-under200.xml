@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Curated under-$200 product cards displayed in the homepage recommendation carousel (index.php). -->
+<picks>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/cushions-and-accessories/cushions-and-cushion-covers/svartpoppel-art-30543005</url>
+    <image>img/home/under200/01-svartpoppel.webp</image>
+    <alt>SVARTPOPPEL cushion cover, off-white, 50x50 cm</alt>
+    <name>SVARTPOPPEL</name>
+    <summary>cushion cover, off-white, 50x50 cm</summary>
+    <price>49.9</price>
+    <previous>Previous price: $69.9</previous>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+    <tag>New lower price</tag>
+    <tagClass>home-product-card__tag home-product-card__tag--nlp</tagClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/bath-textiles/bathmats/toftbo-art-80610262</url>
+    <image>img/home/under200/02-toftbo.webp</image>
+    <alt>TOFTBO bath mat, beige, 40x60 cm</alt>
+    <name>TOFTBO</name>
+    <summary>bath mat, beige, 40x60 cm</summary>
+    <price>39.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/cushions-and-accessories/throws/rostlonn-art-50630426</url>
+    <image>img/home/under200/03-rostl-nn.webp</image>
+    <alt>ROSTLÖNN throw, light pink, 130x170 cm</alt>
+    <name>ROSTLÖNN</name>
+    <summary>throw, light pink, 130x170 cm</summary>
+    <price>129.9</price>
+    <badge>Extra warm</badge>
+    <badgeClass>home-product-badge home-product-badge--extra</badgeClass>
+    <tag>New</tag>
+    <tagClass>home-product-card__tag home-product-card__tag--new</tagClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/rugs-door-mats-and-accessories/small-rugs-and-runners/lindknud-art-40426280</url>
+    <image>img/home/under200/04-lindknud.webp</image>
+    <alt>LINDKNUD rug, high pile, beige, 60x90 cm</alt>
+    <name>LINDKNUD</name>
+    <summary>rug, high pile, beige, 60x90 cm</summary>
+    <price>149.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/bed-linen/duvet-cover-sets/angslilja-art-80608914</url>
+    <image>img/home/under200/05-ngslilja.webp</image>
+    <alt>ÄNGSLILJA duvet cover and pillowcase, white, 150x200/50x80 cm</alt>
+    <name>ÄNGSLILJA</name>
+    <summary>duvet cover and pillowcase, white, 150x200/50x80 cm</summary>
+    <price>179.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/rugs-door-mats-and-accessories/small-rugs-and-runners/arende-art-10628779</url>
+    <image>img/home/under200/06-rende.webp</image>
+    <alt>ÄRENDE rug, high pile, off-white, 80x80 cm</alt>
+    <name>ÄRENDE</name>
+    <summary>rug, high pile, off-white, 80x80 cm</summary>
+    <price>99.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/bed-linen/sheets-and-pillow-cases/dvala-art-70615420</url>
+    <image>img/home/under200/07-dvala.webp</image>
+    <alt>DVALA fitted sheet, blue, Double</alt>
+    <name>DVALA</name>
+    <summary>fitted sheet, blue, Double</summary>
+    <price>99.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/bed-linen/sheets-and-pillow-cases/dvala-art-20615465</url>
+    <image>img/home/under200/08-dvala.webp</image>
+    <alt>DVALA pillowcase, blue, 50x80 cm</alt>
+    <name>DVALA</name>
+    <summary>pillowcase, blue, 50x80 cm</summary>
+    <price>49.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/duvets-and-pillows/mattress-and-pillow-protectors/kejsarolvon-art-90543615</url>
+    <image>img/home/under200/09-kejsarolvon.webp</image>
+    <alt>KEJSAROLVON pillow protector, beige/blue, 50x80 cm</alt>
+    <name>KEJSAROLVON</name>
+    <summary>pillow protector, beige/blue, 50x80 cm</summary>
+    <price>149.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/bed-linen/bedspreads/harkal-art-10414815</url>
+    <image>img/home/under200/10-hark-l.webp</image>
+    <alt>HARKÅL blanket, grey, 150x200 cm</alt>
+    <name>HARKÅL</name>
+    <summary>blanket, grey, 150x200 cm</summary>
+    <price>179.9</price>
+    <badge>Cosy warm</badge>
+    <badgeClass>home-product-badge home-product-badge--warm</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/bath-textiles/bathmats/almtjarn-art-30630309</url>
+    <image>img/home/under200/11-almtj-rn.webp</image>
+    <alt>ALMTJÄRN bath mat, dark blue, 40x60 cm</alt>
+    <name>ALMTJÄRN</name>
+    <summary>bath mat, dark blue, 40x60 cm</summary>
+    <price>79.9</price>
+    <badge>Extra warm</badge>
+    <badgeClass>home-product-badge home-product-badge--extra</badgeClass>
+  </pick>
+  <pick>
+    <url>https://www.ikea.com.hk/en/products/cushions-and-accessories/throws/torpspirea-art-00639716</url>
+    <image>img/home/under200/12-torpspirea.webp</image>
+    <alt>TORPSPIREA throw, white, 130x170 cm</alt>
+    <name>TORPSPIREA</name>
+    <summary>throw, white, 130x170 cm</summary>
+    <price>199.9</price>
+    <badge>Extra warm</badge>
+    <badgeClass>home-product-badge home-product-badge--extra</badgeClass>
+    <tag>New</tag>
+    <tagClass>home-product-card__tag home-product-card__tag--new</tagClass>
+  </pick>
+</picks>

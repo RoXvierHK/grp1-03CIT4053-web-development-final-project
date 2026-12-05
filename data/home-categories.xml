@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Featured product categories displayed in the homepage horizontal category strip (index.php). -->
+<categories>
+  <category>
+    <href>https://www.ikea.com.hk/en/online-shopping/bestseller</href>
+    <image>img/home/categories/bestseller.webp</image>
+    <title>Bestseller</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/products/sofas-and-armchairs</href>
+    <image>img/home/categories/sofas.webp</image>
+    <title>Sofa &amp; sofa beds</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/storage</href>
+    <image>img/home/categories/storage.webp</image>
+    <title>Storage</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/product/beds-mattresses</href>
+    <image>img/home/categories/beds.webp</image>
+    <title>Beds &amp; mattresses</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/workspace</href>
+    <image>img/home/categories/office.webp</image>
+    <title>Office furniture &amp; accessories</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/dining</href>
+    <image>img/home/categories/dining.webp</image>
+    <title>Dining furniture</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/kitchen</href>
+    <image>img/home/categories/kitchen.webp</image>
+    <title>Kitchen furniture &amp; accessories</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/bathroom-and-water</href>
+    <image>img/home/categories/bathroom.webp</image>
+    <title>Bathroom furniture &amp; accessories</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/childrens-ikea</href>
+    <image>img/home/categories/childrens-ikea.webp</image>
+    <title>Children's IKEA</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/outdoor</href>
+    <image>img/home/categories/outdoor.webp</image>
+    <title>Outdoor furniture &amp; accessories</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/product/laundry-cleaning</href>
+    <image>img/home/categories/laundry.webp</image>
+    <title>Laundry &amp; cleaning</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/lighting-and-home-electronics</href>
+    <image>img/home/categories/lighting.webp</image>
+    <title>Lighting &amp; home electronics</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/product/home-textiles</href>
+    <image>img/home/categories/home-textiles.webp</image>
+    <title>Home textiles &amp; rugs</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/decoration</href>
+    <image>img/home/categories/decoration.webp</image>
+    <title>Decoration</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/products/kitchen-electronics</href>
+    <image>img/home/categories/kitchen-electronics.webp</image>
+    <title>Kitchen electronics</title>
+  </category>
+  <category>
+    <href>https://www.ikea.com.hk/en/rooms/ikea-swedish-food-market</href>
+    <image>img/home/categories/swedish-food-market.webp</image>
+    <title>IKEA Swedish Food Market</title>
+  </category>
+  <category>
+    <href>products.php</href>
+    <image>img/home/categories/all-products.webp</image>
+    <title>All products</title>
+  </category>
+</categories>
