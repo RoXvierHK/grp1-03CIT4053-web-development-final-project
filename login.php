@@ -101,8 +101,8 @@ require __DIR__ . '/includes/header.php';
 
             <!-- Links to registration and password recovery pages -->
             <div class="mt-3 d-flex justify-content-between">
-              <a href="register.html">Create an account</a>
-              <a href="forgot-password.html">Forgot Password</a>
+              <a href="register.php">Create an account</a>
+              <a href="forgot-password.php">Forgot Password</a>
             </div>
           </div>
         </div>
